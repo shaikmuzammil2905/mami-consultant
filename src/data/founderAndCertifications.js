@@ -50,9 +50,9 @@ export const medicalAdvisors = [
     ],
   },
   {
-    id: 'dr-bikshapathi',
-    name: 'Dr. Bikshapathi',
-    displayName: 'Dr. Bikshapathi',
+    id: 'bikshapathi',
+    name: 'Bikshapathi',
+    displayName: 'Bikshapathi',
     role: 'Senior Career Consultant',
     subRole: 'Working in Community Pharmacy – United Kingdom 🇬🇧',
     badge: 'Senior Career Consultant (UK)',
