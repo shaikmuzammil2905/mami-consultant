@@ -7,6 +7,7 @@ import awardPosterImg from '../assets/award-ramya-poster.png';
 import drRamyakrishnaImg from '../assets/dr-ramyakrishna-founder.jpg';
 import drVarathachalamImg from '../assets/dr-varathachalam.png';
 import drPradhunaRaviImg from '../assets/dr-pradhuna-ravi.png';
+import drBikshapathiImg from '../assets/dr-bikshapathi.jpg';
 import marketingHeadImg from '../assets/marketing-head-bdm.jpg';
 
 export const medicalAdvisors = [
@@ -49,12 +50,30 @@ export const medicalAdvisors = [
     ],
   },
   {
-    id: 'marketing-head-bdm',
-    name: 'Marketing Head & BDM',
-    displayName: 'Marketing Head & Business Development Manager',
+    id: 'dr-bikshapathi',
+    name: 'Dr. Bikshapathi',
+    displayName: 'Dr. Bikshapathi',
+    role: 'Senior Career Consultant',
+    subRole: 'Working in Community Pharmacy – United Kingdom 🇬🇧',
+    badge: 'Senior Career Consultant (UK)',
+    category: 'consultant',
+    image: drBikshapathiImg,
+    description:
+      'Senior Career Consultant based in the United Kingdom, actively working in UK community pharmacy. Specialist advisor guiding pharmacists and allied health professionals through UK GPhC licensing, NHS community pharmacy practice, and overseas career transitions.',
+    highlights: [
+      'Senior Career Consultant',
+      'Working in Community Pharmacy – United Kingdom 🇬🇧',
+      'UK GPhC & NHS Pharmacy Practice Pathways',
+      'Overseas Pharmacist Mentorship & Career Guidance',
+    ],
+  },
+  {
+    id: 'chinnapaka-anil-kumar',
+    name: 'Chinnapaka Anil Kumar',
+    displayName: 'Chinnapaka Anil Kumar',
     role: 'Marketing Head & Business Development Manager',
     subRole: 'Global Healthcare Partnerships & Strategic Growth',
-    badge: 'Business Development & Marketing',
+    badge: 'Marketing Head & BDM',
     category: 'executive',
     image: marketingHeadImg,
     description:
