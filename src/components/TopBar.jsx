@@ -24,7 +24,7 @@ export default function TopBar() {
 
   return (
     <div className="bg-[#007C91] text-white text-xs sm:text-[13px] border-b border-white/15">
-      <div className="max-w-[1320px] mx-auto px-3 sm:px-6 h-auto min-h-9 sm:min-h-10 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 2xl:px-8 h-auto min-h-9 sm:min-h-10 py-1.5 flex flex-wrap items-center justify-between gap-2">
         {/* Contact Numbers Row: Both India & UAE */}
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs">
           {/* India Contact */}

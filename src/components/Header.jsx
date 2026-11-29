@@ -59,7 +59,7 @@ export default function Header() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `px-1 xl:px-2 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-[11px] xl:text-[12.5px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
+    `px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
       isActive
         ? 'bg-[#0799A8] text-white shadow-sm'
         : 'text-[#0B3566] hover:text-[#0799A8] hover:bg-[#EAFBFD]'
@@ -74,7 +74,7 @@ export default function Header() {
             : 'bg-white/85 backdrop-blur-sm py-2.5'
         }`}
       >
-        <div className="max-w-[1360px] mx-auto px-3 sm:px-5 2xl:px-6 flex items-center justify-between gap-2 xl:gap-3">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 2xl:px-8 flex items-center justify-between gap-2 xl:gap-3">
           {/* Brand Logo — zero white patch */}
           <Link
             to="/"
@@ -91,7 +91,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-0.5 2xl:gap-1" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5" aria-label="Main Navigation">
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
@@ -113,7 +113,7 @@ export default function Header() {
               <NavLink
                 to="/services"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-0.5 xl:gap-1 px-1 xl:px-2 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-[11px] xl:text-[12.5px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
+                  `inline-flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? 'bg-[#0799A8] text-white shadow-sm'
                       : 'text-[#0B3566] hover:text-[#0799A8] hover:bg-[#EAFBFD]'
@@ -160,7 +160,7 @@ export default function Header() {
               <NavLink
                 to="/training"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-0.5 xl:gap-1 px-1 xl:px-2 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-[11px] xl:text-[12.5px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
+                  `inline-flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? 'bg-[#0799A8] text-white shadow-sm'
                       : 'text-[#0B3566] hover:text-[#0799A8] hover:bg-[#EAFBFD]'
@@ -207,45 +207,31 @@ export default function Header() {
             </NavLink>
 
             <NavLink to="/collaborate" className={navLinkClass}>
-              Collaborate With MAMI
+              Collaborate
             </NavLink>
 
             <NavLink to="/contact" className={navLinkClass}>
               Contact Us
             </NavLink>
-
-            <NavLink
-              to="/registration"
-              className={({ isActive }) =>
-                `inline-flex items-center gap-1 px-2 xl:px-2.5 2xl:px-3 py-1 xl:py-1.5 rounded-full text-[11px] xl:text-[12px] 2xl:text-[13px] font-bold transition-all duration-200 whitespace-nowrap shadow-2xs ${
-                  isActive
-                    ? 'bg-amber-500 text-white shadow-sm'
-                    : 'bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 hover:border-amber-400'
-                }`
-              }
-            >
-              <CreditCard className="w-3 h-3 text-amber-600 shrink-0" />
-              <span>Registration Form</span>
-            </NavLink>
           </nav>
 
           {/* Desktop Right CTA + Mobile Hamburger */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 xl:gap-2.5 shrink-0">
             <NavLink
               to="/registration"
-              className="hidden lg:inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-[11px] xl:text-xs shadow-md hover:shadow-lg transition-all whitespace-nowrap"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 xl:px-4 py-1.5 xl:py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs shadow-sm hover:shadow-md transition-all whitespace-nowrap active:scale-95"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-              <span>Register Now</span>
+              <Sparkles className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+              <span>Register</span>
             </NavLink>
 
             <button
               type="button"
               onClick={() => openModal('enquiry', { source: 'Header Button' })}
-              className="hidden lg:inline-flex items-center gap-1 px-2.5 xl:px-4 2xl:px-5 py-1.5 xl:py-2 2xl:py-2.5 rounded-full bg-gradient-to-r from-[#0799A8] to-[#007C91] text-white font-semibold text-[11px] xl:text-xs 2xl:text-sm shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer group whitespace-nowrap"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 xl:px-4 py-1.5 xl:py-2 rounded-full bg-gradient-to-r from-[#0799A8] to-[#007C91] hover:from-[#007C91] hover:to-[#0B3566] text-white font-semibold text-xs shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer group whitespace-nowrap active:scale-95"
             >
               <span>{ctaText}</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
             </button>
 
             {/* Mobile Register Button */}
