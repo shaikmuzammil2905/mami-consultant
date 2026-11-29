@@ -112,7 +112,7 @@ export default function MedicalLeadershipSection({ className = '' }) {
                         ) : isConsultant ? (
                           <>
                             <Award className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                            <span>UK Community Pharmacy 🇬🇧</span>
+                            <span>NHS Pharmacy Dispenser 🇬🇧</span>
                           </>
                         ) : (
                           <>
