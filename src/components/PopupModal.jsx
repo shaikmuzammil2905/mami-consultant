@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, MessageCircle, Send, CheckCircle2, Upload } from 'lucide-react';
-import { siteConfig, getWhatsAppIndiaUrl, getWhatsAppUAEUrl } from '../data/siteConfig';
+import { siteConfig, getWhatsAppUrl, getWhatsAppIndiaUrl, getWhatsAppUAEUrl } from '../data/siteConfig';
 import { useSiteContent } from '../context/ContentContext';
+import { supabase } from '../lib/supabase';
 
 const MODAL_TITLES = {
   enquiry: {
@@ -100,6 +101,29 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
         message: form.message,
         sourcePage: `Popup Modal: ${type}`,
       });
+
+      if (type === 'job') {
+        const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+        const dateStamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+        const ref = `MAMI-APP-${dateStamp}-${rand}`;
+        await supabase.from('career_applications').insert([{
+          application_ref: ref,
+          job_id: payload?.jobId || null,
+          applied_job: payload?.jobTitle || form.service || 'Healthcare Position Application',
+          full_name: form.name,
+          mobile: form.phone,
+          email: form.email,
+          city: form.country,
+          profession: form.profession,
+          job_type: 'Full-Time',
+          experience: form.experience || 'Experienced',
+          preferred_location: form.country,
+          qualification: form.profession,
+          resume_filename: form.cvFileName || null,
+          message: form.message,
+          status: 'New',
+        }]);
+      }
     } catch (err) {
       console.warn('Modal submit note:', err);
     } finally {

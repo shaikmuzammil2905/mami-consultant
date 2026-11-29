@@ -92,8 +92,15 @@ export default async function handler(req, res) {
       created_at: now.toISOString(),
     };
 
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+    const supabaseUrl =
+      process.env.SUPABASE_URL ||
+      process.env.VITE_SUPABASE_URL ||
+      'https://abufyigzfbjsfsthscmk.supabase.co';
+    const supabaseKey =
+      process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.SUPABASE_ANON_KEY ||
+      process.env.VITE_SUPABASE_ANON_KEY ||
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFidWZ5aWd6ZmJqc2ZzdGhzY21rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0ODA1NTcsImV4cCI6MjExMDA1NjU1N30.4TwnBKvhaLlymXJdx_zwR0GzXeJqlIckPhuY7Emt08Y';
 
     if (supabaseUrl && supabaseKey) {
       const dbRes = await fetch(`${supabaseUrl}/rest/v1/collaboration_requirements`, {
