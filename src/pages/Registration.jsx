@@ -79,7 +79,7 @@ export default function Registration() {
     targetCountry: DESTINATIONS[0],
     packageSelected: PACKAGES[0],
     utrNumber: '',
-    amountPaid: '2500',
+    amountPaid: '6000',
     remarks: '',
   });
 
@@ -90,7 +90,7 @@ export default function Registration() {
   const [submittedRef, setSubmittedRef] = useState(null);
   const [errors, setErrors] = useState({});
 
-  const upiId = 'msmamitourandtravels.eazypay@icici';
+  const upiId = '9533079819.ibz@icici';
   const accountName = 'M/S.MAMI TOUR AND TRAVELS';
   const bankName = 'ICICI Bank';
 
@@ -639,7 +639,7 @@ export default function Registration() {
                       <div className="text-xs text-[#173B63]/85 space-y-1.5 pt-1">
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#0799A8] shrink-0" />
-                          <span>Pay standard initial candidate registration fee of <strong>₹{form.amountPaid}</strong>.</span>
+                          <span>Pay standard initial candidate registration fee of <strong>₹{form.amountPaid || '6000'}/-</strong>.</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#0799A8] shrink-0" />
@@ -649,6 +649,14 @@ export default function Registration() {
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#0799A8] shrink-0" />
                           <span>Upload screenshot below for immediate file verification.</span>
                         </div>
+                      </div>
+
+                      {/* Important QR Scanning Note */}
+                      <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-start gap-2.5 text-xs text-amber-950">
+                        <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                        <p className="leading-relaxed">
+                          <strong className="font-black uppercase tracking-wide">Note:</strong> Do not scan the QR code from your phone gallery. Please scan the QR code from another screen/device (or use the <strong>Copy UPI</strong> button above) to complete the payment.
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -683,7 +691,7 @@ export default function Registration() {
                         required
                         value={form.amountPaid}
                         onChange={(e) => setForm({ ...form, amountPaid: e.target.value })}
-                        placeholder="2500"
+                        placeholder="6000"
                         className="w-full px-4 py-3 rounded-xl border border-[#CFEFF3] text-sm text-[#0B3566] bg-[#F8FAFC] focus:bg-white outline-none focus:border-[#0799A8] transition-all"
                       />
                     </div>
