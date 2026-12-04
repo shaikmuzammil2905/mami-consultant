@@ -55,15 +55,15 @@ export const siteConfig = {
   heroSlides: [
     {
       id: 'global-careers',
-      badge: 'International Healthcare Consultancy',
-      headingStart: 'Your ',
-      headingHighlight: 'Global Career',
-      headingEnd: ' Starts Here',
-      tagline: 'Clear Guidance • Proper Documentation • Global Career Support',
+      badge: 'Healthcare Business Setup • UAE Expansion • Global Careers',
+      headingStart: 'Build Your ',
+      headingHighlight: 'Healthcare Business. ',
+      headingEnd: 'Expand Globally.',
+      tagline: 'Your Healthcare Vision. Our Business Expertise.',
       description:
-        'MAMI Career Consultant is your trusted partner for international healthcare career opportunities.',
-      primaryCta: { label: 'Explore Our Services', to: '/services' },
-      secondaryCta: { label: 'Contact Us', to: '/contact' },
+        'From launching your first clinic or hospital to expanding your established healthcare brand into Dubai and the UAE, Mami Care provides coordinated consultancy and business setup support.',
+      primaryCta: { label: 'Start Your Healthcare Business', to: '/business-setup' },
+      secondaryCta: { label: 'Expand to Dubai / UAE', to: '/uae-expansion' },
       usePrimaryBackdrop: true,
     },
     {

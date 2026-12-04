@@ -303,6 +303,14 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
                           onChange={(e) => setForm({ ...form, service: e.target.value })}
                           className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFEFF3] text-sm bg-white focus:outline-none focus:border-[#0799A8]"
                         >
+                          <option>Start a New Clinic</option>
+                          <option>Establish a Hospital</option>
+                          <option>Open a Medical Centre</option>
+                          <option>Healthcare Property Assistance</option>
+                          <option>Healthcare Business Documentation</option>
+                          <option>Expand Existing Business to Dubai</option>
+                          <option>Find Potential Investors</option>
+                          <option>Other Healthcare Business Requirements</option>
                           <option>Healthcare Licensing Services</option>
                           <option>International Registration Support</option>
                           <option>Online Training &amp; Exam Preparation</option>

@@ -11,15 +11,33 @@ import FounderGallerySection from '../components/FounderGallerySection';
 import TestimonialSlider from '../components/TestimonialSlider';
 import CTASection from '../components/CTASection';
 import PageSEO from '../components/PageSEO';
+import DubaiHomeCareSpotlight from '../components/DubaiHomeCareSpotlight';
+import {
+  WhoWeHelpSection,
+  StartHealthcareBusinessSection,
+  DubaiExpansionSection,
+  InvestorConnectionsSection,
+  CompleteSupportServicesSection,
+  BusinessProcessSection,
+  WhyChooseMamiCareSection,
+} from '../components/BusinessSetupSections';
 
 export default function Home() {
   return (
     <>
       <PageSEO
-        title="MAMI Career Consultant | Global Healthcare Career & Licensing Support"
-        description="MAMI Career Consultant provides healthcare licensing guidance, international registration support, training, exam preparation, recruitment and career assistance for medical and allied healthcare professionals."
+        title="MAMI Care & Career Consultant | Healthcare Business Setup, UAE Expansion & Global Licensing"
+        description="From launching your first clinic or hospital to expanding your established healthcare brand into Dubai and the UAE, MAMI Care provides coordinated consultancy, business setup, licensing, and career support."
       />
       <Hero />
+      <DubaiHomeCareSpotlight />
+      <WhoWeHelpSection />
+      <StartHealthcareBusinessSection />
+      <DubaiExpansionSection />
+      <InvestorConnectionsSection />
+      <CompleteSupportServicesSection />
+      <BusinessProcessSection />
+      <WhyChooseMamiCareSection />
       <AboutSection />
       <FounderSection />
       <MedicalLeadershipSection />
@@ -34,4 +52,3 @@ export default function Home() {
     </>
   );
 }
-

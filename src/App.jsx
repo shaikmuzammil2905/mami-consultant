@@ -39,6 +39,7 @@ const CollaborateRequirement = lazy(() => import('./pages/CollaborateRequirement
 const Contact = lazy(() => import('./pages/Contact'));
 const Enquiry = lazy(() => import('./pages/Enquiry'));
 const Registration = lazy(() => import('./pages/Registration'));
+const BusinessSetup = lazy(() => import('./pages/BusinessSetup'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Admin CMS Manager Pages
@@ -177,6 +178,8 @@ function AppShell() {
                 <Route path="/registration" element={<PageTransitionWrapper><Registration /></PageTransitionWrapper>} />
                 <Route path="/registration-form" element={<PageTransitionWrapper><Registration /></PageTransitionWrapper>} />
                 <Route path="/register" element={<PageTransitionWrapper><Registration /></PageTransitionWrapper>} />
+                <Route path="/business-setup" element={<PageTransitionWrapper><BusinessSetup /></PageTransitionWrapper>} />
+                <Route path="/uae-expansion" element={<PageTransitionWrapper><BusinessSetup /></PageTransitionWrapper>} />
                 <Route path="*" element={<PageTransitionWrapper><NotFound /></PageTransitionWrapper>} />
               </Routes>
             </AnimatePresence>

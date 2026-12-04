@@ -198,6 +198,10 @@ export default function Header() {
               </AnimatePresence>
             </div>
 
+            <NavLink to="/business-setup" className={navLinkClass}>
+              Business Setup
+            </NavLink>
+
             <NavLink to="/jobs" className={navLinkClass}>
               Job Assistance
             </NavLink>
@@ -429,6 +433,18 @@ export default function Header() {
                     }
                   >
                     Career
+                  </NavLink>
+
+                  <NavLink
+                    to="/business-setup"
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
+                        isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
+                      }`
+                    }
+                  >
+                    Business Setup &amp; UAE Expansion
                   </NavLink>
 
                   <NavLink
