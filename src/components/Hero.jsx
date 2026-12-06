@@ -5,19 +5,23 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '../data/siteConfig';
 import { useModal } from '../context/ModalContext';
 import { useSiteContent } from '../context/ContentContext';
+import dubaiCleanPosterImg from '../assets/dubai-home-care-clean.png';
 
 export default function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
   const { openModal } = useModal();
   const prefersReducedMotion = useReducedMotion();
-  const { sections } = useSiteContent();
+  const { sections, jobs = [] } = useSiteContent();
   const heroDb = sections?.hero;
+  const activeDubaiJobs = useMemo(
+    () => jobs.filter((j) => j.status !== 'draft' && j.status !== 'closed' && j.country === 'UAE'),
+    [jobs]
+  );
 
   const slides = useMemo(() => {
     const base = siteConfig.heroSlides;
-    if (!heroDb) return base;
     return base.map((slide, idx) => {
-      if (idx === 0) {
+      if (idx === 0 && heroDb) {
         return {
           ...slide,
           badge: heroDb.badge || slide.badge,
@@ -31,13 +35,19 @@ export default function Hero() {
             to: heroDb.cta_primary_link || slide.primaryCta.to,
           },
           secondaryCta: heroDb.cta_secondary_text
-            ? { label: heroDb.cta_secondary_text, to: heroDb.cta_secondary_link || '/why-choose-us' }
+            ? { label: heroDb.cta_secondary_text, to: heroDb.cta_secondary_link || '/contact#collaborate' }
             : slide.secondaryCta,
+        };
+      }
+      if (idx === 1 && activeDubaiJobs.length > 0) {
+        return {
+          ...slide,
+          badge: `Current Active Vacancies (${activeDubaiJobs.length} Open) • Dubai, UAE`,
         };
       }
       return slide;
     });
-  }, [heroDb]);
+  }, [heroDb, activeDubaiJobs]);
 
   const current = slides[activeSlide] || slides[0];
 
@@ -114,7 +124,7 @@ export default function Hero() {
         )}
 
         {/* Desktop Left Content */}
-        <div className="relative z-10 max-w-[1320px] mx-auto w-full px-6 py-16 lg:py-20">
+        <div className="relative z-10 max-w-[1320px] mx-auto w-full px-6 py-16 lg:py-20 flex items-center justify-between gap-8">
           <div className="max-w-[540px] lg:max-w-[590px]">
             <AnimatePresence mode="wait">
               <motion.div
@@ -191,6 +201,21 @@ export default function Hero() {
               ))}
             </div>
           </div>
+
+          {current.slideKey === 'dubai-jobs' && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4 }}
+              className="hidden lg:block w-[360px] xl:w-[400px] shrink-0 rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white"
+            >
+              <img
+                src={dubaiCleanPosterImg}
+                alt="MAMI Consultancy - Dubai Home Care Active Vacancies"
+                className="w-full h-auto object-contain block"
+              />
+            </motion.div>
+          )}
         </div>
       </div>
 

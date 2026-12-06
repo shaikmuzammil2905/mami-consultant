@@ -1,25 +1,88 @@
 import { motion } from 'framer-motion';
 import {
-  Award,
-  CheckCircle2,
-  Building2,
-  HeartHandshake,
   ShieldCheck,
-  Quote,
-  Sparkles,
-  ArrowRight,
-  MessageCircle,
+  Users,
+  CheckCircle2,
+  BookOpen,
+  Globe,
+  HeadphonesIcon,
+  Award,
+  BriefcaseBusiness,
+  Calendar,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import PageSEO from '../components/PageSEO';
 import SectionHeading from '../components/SectionHeading';
-import CertificationsSection from '../components/CertificationsSection';
-import FounderSection from '../components/FounderSection';
-import MedicalLeadershipSection from '../components/MedicalLeadershipSection';
-import CTASection from '../components/CTASection';
-import { founderProfile } from '../data/founderAndCertifications';
-import { getWhatsAppUrl } from '../data/siteConfig';
 import { useModal } from '../context/ModalContext';
+
+const COMPANY_STRENGTHS = [
+  {
+    icon: BriefcaseBusiness,
+    title: 'Professional Consultancy Support',
+    description:
+      'Structured, accurate guidance for healthcare licensing, international registration, career planning, and business setup.',
+  },
+  {
+    icon: Users,
+    title: 'Experienced and Supportive Staff',
+    description:
+      'A dedicated team of healthcare career advisors and coordinators guiding every applicant step by step.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Transparent Guidance',
+    description:
+      'Clear communication regarding documentation requirements, regulatory timelines, eligibility criteria, and fees without unrealistic promises.',
+  },
+  {
+    icon: Award,
+    title: 'Career Assistance',
+    description:
+      'Targeted job assistance, CV optimization, interview preparation, and coordination with reputable healthcare employers.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Structured Training Support',
+    description:
+      'Focused exam coaching and mock test series for DHA, DOH, MOH, and GCC Prometric assessments.',
+  },
+  {
+    icon: Globe,
+    title: 'International Opportunities',
+    description:
+      'Supporting healthcare professionals exploring careers across UAE, Saudi Arabia, Qatar, Oman, UK, Ireland, and India.',
+  },
+  {
+    icon: HeadphonesIcon,
+    title: 'Customer Support',
+    description:
+      'Responsive candidate and institutional support from initial consultation through documentation and placement.',
+  },
+  {
+    icon: CheckCircle2,
+    title: 'Professional Service Standards',
+    description:
+      'Ethical practices, verified documentation workflows, and accountable service delivery tailored to every client profile.',
+  },
+];
+
+const COMPANY_POLICIES = [
+  {
+    title: 'Ethical & Honest Communication',
+    detail:
+      'We provide realistic eligibility assessments and never make guaranteed job or licensing claims. Every pathway depends on regulatory criteria and employer selection.',
+  },
+  {
+    title: 'Confidential Document Handling',
+    detail:
+      'Candidate CVs, academic transcripts, and verification records are handled strictly for licensing and recruitment coordination.',
+  },
+  {
+    title: 'Candidate-First Advisory Approach',
+    detail:
+      'Every healthcare professional receives individualized guidance aligned with their qualification, experience, and destination goals.',
+  },
+];
 
 export default function WhyChooseUs() {
   const { openModal } = useModal();
@@ -27,252 +90,100 @@ export default function WhyChooseUs() {
   return (
     <>
       <PageSEO
-        title="Why Choose MAMI Career Consultant | Meet Our Founder Dr. Ramyakrishna Mamidala"
-        description="Meet Dr. Ramyakrishna Mamidala, Founder & Director of MAMI Career Consultant. UK HCPC & DHA Dubai licensed clinician trusted by healthcare professionals and hospitals worldwide."
+        title="Why Choose MAMI Career Consultant | Company Strengths & Professional Standards"
+        description="Discover why healthcare professionals and organizations trust MAMI Career Consultant for transparent guidance, structured training, job assistance, and professional service standards."
       />
 
       <PageHero
-        badge="Why Choose Us • Meet Our Founder"
-        title="Trusted Leadership. Transparent Guidance. Global Healthcare Excellence."
-        subtitle="Led by Dr. Ramyakrishna Mamidala — International Healthcare Professional, Senior Neuro Physiotherapist, and Healthcare Entrepreneur."
+        badge="Why Choose Us"
+        title="Professional Standards. Transparent Guidance. Dedicated Support."
+        subtitle="A company built on ethical consultancy practices, structured exam preparation, reliable documentation support, and international healthcare career assistance."
         breadcrumbs={[{ label: 'Why Choose Us' }]}
       >
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() => openModal('counselling', { source: 'Why Choose Us Hero' })}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-mami-gradient text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
-          >
-            <span>Book Career Counselling</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-          <a
-            href={getWhatsAppUrl('Hello MAMI Career Consultant, I would like to connect regarding international healthcare guidance or hospital hiring.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#8AD7E0] text-[#007C91] font-semibold text-sm hover:bg-[#EAFBFD]"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>WhatsApp MAMI</span>
-          </a>
-        </div>
+        <button
+          type="button"
+          onClick={() => openModal('counselling', { source: 'Why Choose Us Hero' })}
+          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-mami-gradient text-white font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
+        >
+          <Calendar className="w-4 h-4" />
+          <span>BOOK CONSULTATION</span>
+        </button>
       </PageHero>
 
-      {/* ==================== MEET OUR FOUNDER ==================== */}
-      <FounderSection />
-      <MedicalLeadershipSection />
-
-      {/* ==================== HER JOURNEY & WHY SHE STARTED MAMI ==================== */}
-      <section className="py-12 sm:py-16 bg-mami-soft-cyan">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.4 }}
-            className="card-mami rounded-3xl p-6 sm:p-8 space-y-4"
-          >
-            <span className="inline-block px-3 py-1 rounded-full bg-[#EAFBFD] text-[#007C91] text-xs font-extrabold uppercase tracking-wide">
-              12 Years in Healthcare
-            </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B3566]">
-              Her Journey – From Healthcare Professional to Healthcare Entrepreneur
-            </h2>
-            <div className="space-y-3 text-sm sm:text-[15px] text-[#173B63]/90 leading-relaxed">
-              {founderProfile.journey.map((para) => (
-                <p key={para}>{para}</p>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.4, delay: 0.06 }}
-            className="card-mami rounded-3xl p-6 sm:p-8 space-y-4"
-          >
-            <span className="inline-block px-3 py-1 rounded-full bg-[#EAFBFD] text-[#007C91] text-xs font-extrabold uppercase tracking-wide">
-              Purpose &amp; Empathy
-            </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B3566]">
-              Why Did She Choose MAMI Career Consultant?
-            </h2>
-            <div className="space-y-3 text-sm sm:text-[15px] text-[#173B63]/90 leading-relaxed">
-              {founderProfile.whyStartedMami.map((para) => (
-                <p key={para}>{para}</p>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ==================== 7 PILLARS: WHY CHOOSE MAMI CAREER CONSULTANT ==================== */}
+      {/* Company Strengths Grid */}
       <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-10">
           <SectionHeading
-            title="Why Choose MAMI Career Consultant?"
-            subtitle="Seven pillars of clinical leadership, ethical transparency, and personalized guidance."
+            badge="Company Strengths"
+            title="Why Choose MAMI Career Consultant"
+            subtitle="Eight core pillars defining our consultancy approach, staff support, and service quality."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {founderProfile.whyChoosePoints.map((point, idx) => (
-              <motion.article
-                key={point.number}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
-                className={`card-mami rounded-3xl p-6 sm:p-7 flex flex-col gap-3 ${
-                  idx === founderProfile.whyChoosePoints.length - 1
-                    ? 'md:col-span-2 lg:col-span-3 bg-gradient-to-r from-[#EAFBFD]/80 via-white to-[#EAFBFD]/80'
-                    : ''
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-2xl bg-mami-gradient text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
-                    {point.number}
-                  </span>
-                  <h3 className="text-lg font-extrabold text-[#0B3566]">{point.title}</h3>
-                </div>
-                <p className="text-sm text-[#173B63]/90 leading-relaxed">{point.description}</p>
-              </motion.article>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {COMPANY_STRENGTHS.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.24) }}
+                  className="card-mami rounded-3xl p-6 space-y-3 hover:-translate-y-1 transition-all"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#EAFBFD] text-[#0799A8] flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h2 className="text-lg font-extrabold text-[#0B3566]">{item.title}</h2>
+                  <p className="text-xs sm:text-sm text-[#60758A] leading-relaxed">{item.description}</p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ==================== TRUSTED BY HOSPITALS & HEALTHCARE LEADERS ==================== */}
-      <section className="py-12 sm:py-16 bg-gradient-to-br from-[#0B3566] via-[#045B6E] to-[#007C91] text-white relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#2ABCC2]/15 blur-2xl pointer-events-none"
-        />
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 space-y-8">
-          <div className="max-w-3xl space-y-3">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-[#EAFBFD] text-xs font-bold uppercase tracking-wider">
-              <Building2 className="w-3.5 h-3.5" />
-              <span>{founderProfile.hospitalTrust.badge}</span>
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight">
-              {founderProfile.hospitalTrust.title}
-            </h2>
-            <p className="text-sm sm:text-base text-white/95 leading-relaxed font-medium">
-              {founderProfile.hospitalTrust.lead}
-            </p>
-            <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-              {founderProfile.hospitalTrust.description}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {founderProfile.hospitalTrust.pillars.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/20 p-5 space-y-2"
-              >
-                <div className="w-10 h-10 rounded-xl bg-white/15 text-[#7DE8F0] flex items-center justify-center">
-                  <HeartHandshake className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-white">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-white/85 leading-relaxed">{item.detail}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== MAMI – MORE THAN A CONSULTANCY + MISSION & VISION ==================== */}
-      <section className="py-12 sm:py-16 bg-white">
+      {/* Working Approach & Company Policies */}
+      <section className="py-12 sm:py-16 bg-mami-soft-cyan">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-8">
-          <div className="rounded-3xl bg-[#F6FDFE] border border-[#CFEFF3] p-6 sm:p-8 space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3566]">
-              MAMI – <span className="text-[#0799A8]">More Than a Consultancy</span>
-            </h2>
-            <div className="space-y-3 text-sm sm:text-base text-[#173B63]/90 leading-relaxed">
-              {founderProfile.moreThanConsultancy.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </div>
+          <SectionHeading
+            badge="Working Approach & Policies"
+            title="Our Service Policies & Professional Commitment"
+            subtitle="Clear standards that guide every consultation, training program, and recruitment assignment."
+          />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="card-mami rounded-3xl p-6 sm:p-8 space-y-3">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#EAFBFD] text-[#007C91] text-xs font-extrabold">
-                OUR MISSION
-              </span>
-              <p className="text-sm sm:text-base text-[#173B63] leading-relaxed font-medium">
-                {founderProfile.mission}
-              </p>
-            </div>
-            <div className="card-mami rounded-3xl p-6 sm:p-8 space-y-3">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#EAFBFD] text-[#007C91] text-xs font-extrabold">
-                OUR VISION
-              </span>
-              <p className="text-sm sm:text-base text-[#173B63] leading-relaxed font-medium">
-                {founderProfile.vision}
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {COMPANY_POLICIES.map((policy) => (
+              <div key={policy.title} className="bg-white rounded-3xl border border-[#CFEFF3] p-6 sm:p-7 shadow-xs space-y-2.5">
+                <h3 className="text-lg font-extrabold text-[#0B3566]">{policy.title}</h3>
+                <p className="text-sm text-[#173B63]/85 leading-relaxed">{policy.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ==================== OUR CERTIFICATIONS ==================== */}
-      <CertificationsSection />
-
-      {/* ==================== A MESSAGE FROM OUR FOUNDER & BRAND PROMISE ==================== */}
+      {/* Simplified Book Consultation CTA */}
       <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 space-y-10">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.45 }}
-            className="rounded-3xl bg-gradient-to-br from-[#EAFBFD] via-white to-[#DFF6FA] border-2 border-[#CFEFF3] p-6 sm:p-10 shadow-lg relative"
-          >
-            <Quote className="w-10 h-10 text-[#0799A8]/30 mb-3" />
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3566] mb-5">
-              A Message from Our Founder
+        <div className="max-w-[900px] mx-auto px-4 sm:px-6 text-center">
+          <div className="rounded-3xl bg-[#F4FCFD] border-2 border-[#CFEFF3] p-8 sm:p-10 space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0B3566]">
+              Experience Transparent Healthcare Consultancy
             </h2>
-            <div className="space-y-3 text-sm sm:text-base text-[#173B63] leading-relaxed italic">
-              {founderProfile.founderMessage.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-            <div className="mt-6 pt-5 border-t border-[#CFEFF3]">
-              <p className="text-sm text-[#60758A]">With gratitude and commitment,</p>
-              <p className="text-lg font-extrabold text-[#0B3566] mt-1">{founderProfile.name}</p>
-              <p className="text-xs sm:text-sm font-bold text-[#0799A8]">
-                Founder &amp; Director • MAMI Career Consultant
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Brand Promise Card */}
-          <div className="rounded-3xl bg-mami-gradient text-white p-7 sm:p-10 text-center space-y-3 shadow-xl">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-extrabold uppercase tracking-widest">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Our Brand Promise</span>
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-              {founderProfile.brandPromise.brand}
-            </h3>
-            <p className="text-sm sm:text-base font-bold text-[#EAFBFD]">
-              {founderProfile.brandPromise.tagline}
+            <p className="text-sm sm:text-base text-[#60758A] max-w-xl mx-auto">
+              Book a consultation with our advisory team to discuss licensing, exam training, or international career opportunities.
             </p>
-            <p className="text-base sm:text-lg text-white/95 max-w-2xl mx-auto">
-              {founderProfile.brandPromise.statement}
-            </p>
+            <button
+              type="button"
+              onClick={() => openModal('counselling', { source: 'Why Choose Us Bottom' })}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-mami-gradient text-white font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
+            >
+              <Calendar className="w-4 h-4" />
+              <span>BOOK CONSULTATION</span>
+            </button>
           </div>
         </div>
       </section>
-
-      <CTASection />
     </>
   );
 }
-

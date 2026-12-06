@@ -90,14 +90,10 @@ export default function Header() {
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5" aria-label="Main Navigation">
+          {/* Desktop Navigation — Exact 6 Primary Items */}
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-2" aria-label="Main Navigation">
             <NavLink to="/" end className={navLinkClass}>
               Home
-            </NavLink>
-
-            <NavLink to="/about" className={navLinkClass}>
-              About Us
             </NavLink>
 
             <NavLink to="/why-choose-us" className={navLinkClass}>
@@ -151,67 +147,12 @@ export default function Header() {
               </AnimatePresence>
             </div>
 
-            {/* Training Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('training')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <NavLink
-                to="/training"
-                className={({ isActive }) =>
-                  `inline-flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
-                    isActive
-                      ? 'bg-[#0799A8] text-white shadow-sm'
-                      : 'text-[#0B3566] hover:text-[#0799A8] hover:bg-[#EAFBFD]'
-                  }`
-                }
-              >
-                <span>Training</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    openDropdown === 'training' ? 'rotate-180' : ''
-                  }`}
-                />
-              </NavLink>
-
-              <AnimatePresence>
-                {openDropdown === 'training' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                    transition={{ duration: 0.18 }}
-                    className="absolute left-0 top-full mt-1.5 w-64 rounded-2xl bg-white border border-[#CFEFF3] shadow-xl p-2 z-50"
-                  >
-                    {trainingLinks.map((item) => (
-                      <Link
-                        key={item.to}
-                        to={item.to}
-                        className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#173B63] hover:bg-[#EAFBFD] hover:text-[#007C91] transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <NavLink to="/business-setup" className={navLinkClass}>
-              Business Setup
-            </NavLink>
-
-            <NavLink to="/jobs" className={navLinkClass}>
-              Job Assistance
-            </NavLink>
-
             <NavLink to="/career" className={navLinkClass}>
               Career
             </NavLink>
 
-            <NavLink to="/collaborate" className={navLinkClass}>
-              Collaborate
+            <NavLink to="/about" className={navLinkClass}>
+              About Us
             </NavLink>
 
             <NavLink to="/contact" className={navLinkClass}>
@@ -328,18 +269,6 @@ export default function Header() {
                   </NavLink>
 
                   <NavLink
-                    to="/about"
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
-                        isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
-                      }`
-                    }
-                  >
-                    About Us
-                  </NavLink>
-
-                  <NavLink
                     to="/why-choose-us"
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
@@ -359,7 +288,7 @@ export default function Header() {
                         onClick={() => setMobileOpen(false)}
                         className="flex-1 px-4 py-3 font-semibold text-[15px] text-[#0B3566]"
                       >
-                        Services
+                        Our Services
                       </NavLink>
                       <button
                         type="button"
@@ -400,30 +329,6 @@ export default function Header() {
                   </div>
 
                   <NavLink
-                    to="/training"
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
-                        isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
-                      }`
-                    }
-                  >
-                    Training
-                  </NavLink>
-
-                  <NavLink
-                    to="/jobs"
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
-                        isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
-                      }`
-                    }
-                  >
-                    Job Assistance
-                  </NavLink>
-
-                  <NavLink
                     to="/career"
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
@@ -436,7 +341,7 @@ export default function Header() {
                   </NavLink>
 
                   <NavLink
-                    to="/business-setup"
+                    to="/about"
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
                       `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
@@ -444,19 +349,7 @@ export default function Header() {
                       }`
                     }
                   >
-                    Business Setup &amp; UAE Expansion
-                  </NavLink>
-
-                  <NavLink
-                    to="/collaborate"
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
-                        isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
-                      }`
-                    }
-                  >
-                    Collaborate With MAMI
+                    About Us
                   </NavLink>
 
                   <NavLink

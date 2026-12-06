@@ -11,8 +11,8 @@ const MODAL_TITLES = {
     subheading: 'Get clear guidance on healthcare licensing, training, and global careers.',
   },
   counselling: {
-    heading: 'Book Career Counselling',
-    subheading: 'One-on-one guidance for country selection, licensing pathways & career planning.',
+    heading: 'Book Consultation',
+    subheading: 'Schedule your one-on-one consultation. Pick your preferred date and time below.',
   },
   job: {
     heading: 'Apply for Healthcare Position',
@@ -33,14 +33,18 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
   const [form, setForm] = useState({
     name: '',
     phone: '',
+    whatsappNumber: '',
     email: '',
     profession: 'Doctor',
     service: 'Healthcare Licensing Services',
     country: 'UAE',
     experience: '',
     cvFileName: '',
+    preferredDate: '',
+    preferredTime: '11:00',
     message: '',
   });
+  const [waSentStatus, setWaSentStatus] = useState(null);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -77,7 +81,18 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
     const nextErrors = {};
     if (!form.name.trim()) nextErrors.name = 'Please enter your full name.';
     if (!form.phone.trim() || form.phone.replace(/\D/g, '').length < 8) {
-      nextErrors.phone = 'Please enter a valid phone / WhatsApp number.';
+      nextErrors.phone = 'Please enter a valid mobile number.';
+    }
+    if (type === 'counselling') {
+      if (!form.whatsappNumber.trim() || form.whatsappNumber.replace(/\D/g, '').length < 8) {
+        nextErrors.whatsappNumber = 'Please enter a valid WhatsApp number.';
+      }
+      if (!form.preferredDate) {
+        nextErrors.preferredDate = 'Please select a preferred meeting date.';
+      }
+      if (!form.preferredTime) {
+        nextErrors.preferredTime = 'Please select a preferred meeting time.';
+      }
     }
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       nextErrors.email = 'Please enter a valid email address.';
@@ -91,6 +106,11 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
     if (!validate()) return;
     setSubmitting(true);
     try {
+      const enrichedMessage =
+        type === 'counselling'
+          ? `[BOOK CONSULTATION] WhatsApp: ${form.whatsappNumber} | Preferred Date: ${form.preferredDate} | Preferred Time: ${form.preferredTime} | Requirement: ${form.message || form.service}`
+          : form.message;
+
       await submitInquiry({
         name: form.name,
         phone: form.phone,
@@ -98,9 +118,28 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
         profession: form.profession,
         service: payload?.serviceName || payload?.courseName || form.service,
         country: payload?.country || form.country,
-        message: form.message,
-        sourcePage: `Popup Modal: ${type}`,
+        message: enrichedMessage,
+        sourcePage: type === 'counselling' ? 'Book Consultation' : `Popup Modal: ${type}`,
       });
+
+      if (type === 'counselling' && form.whatsappNumber) {
+        try {
+          const waRes = await fetch('/api/whatsapp-confirm', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              whatsappNumber: form.whatsappNumber,
+              name: form.name,
+              preferredDate: form.preferredDate,
+              preferredTime: form.preferredTime,
+            }),
+          });
+          const waJson = await waRes.json().catch(() => ({}));
+          setWaSentStatus(waJson?.sent ? 'sent' : 'pending_admin');
+        } catch {
+          setWaSentStatus('pending_admin');
+        }
+      }
 
       if (type === 'job') {
         const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
@@ -189,27 +228,38 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
                   </div>
                   <h4 className="text-xl font-bold text-[#0B3566]">Thank You, {form.name}!</h4>
                   <p className="text-sm text-[#173B63]/85 max-w-sm mx-auto">
-                    Your enquiry has been successfully recorded. Connect directly with our healthcare career advisors below:
+                    {type === 'counselling'
+                      ? 'Thank you for contacting us! Our admin team will contact you and schedule your meeting shortly.'
+                      : 'Your enquiry has been successfully recorded. Connect directly with our healthcare career advisors below:'}
                   </p>
+                  {type === 'counselling' && waSentStatus === 'sent' && (
+                    <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 max-w-xs mx-auto">
+                      Automated WhatsApp confirmation sent to {form.whatsappNumber}.
+                    </p>
+                  )}
                   <div className="pt-2 flex flex-col gap-2.5 max-w-xs mx-auto">
-                    <a
-                      href={getWhatsAppIndiaUrl(whatsappText)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-xs hover:opacity-95 shadow-sm transition-opacity"
-                    >
-                      <MessageCircle className="w-4 h-4 fill-current" />
-                      <span>WhatsApp India (+91 9154605599)</span>
-                    </a>
-                    <a
-                      href={getWhatsAppUAEUrl(whatsappText)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#128C7E] text-white font-bold text-xs hover:opacity-95 shadow-sm transition-opacity"
-                    >
-                      <MessageCircle className="w-4 h-4 fill-current" />
-                      <span>WhatsApp UAE (+971 569069289)</span>
-                    </a>
+                    {type !== 'counselling' && (
+                      <>
+                        <a
+                          href={getWhatsAppIndiaUrl(whatsappText)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-xs hover:opacity-95 shadow-sm transition-opacity"
+                        >
+                          <MessageCircle className="w-4 h-4 fill-current" />
+                          <span>WhatsApp India (+91 9154605599)</span>
+                        </a>
+                        <a
+                          href={getWhatsAppUAEUrl(whatsappText)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#128C7E] text-white font-bold text-xs hover:opacity-95 shadow-sm transition-opacity"
+                        >
+                          <MessageCircle className="w-4 h-4 fill-current" />
+                          <span>WhatsApp UAE (+971 569069289)</span>
+                        </a>
+                      </>
+                    )}
                     <button
                       type="button"
                       onClick={onClose}
@@ -367,9 +417,60 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
                     </div>
                   )}
 
+                  {type === 'counselling' && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      <div>
+                        <label className="block text-xs font-semibold text-[#0B3566] mb-1">
+                          WhatsApp Number *
+                        </label>
+                        <input
+                          type="tel"
+                          value={form.whatsappNumber}
+                          onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })}
+                          placeholder="+91 9154605599"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFEFF3] text-sm focus:outline-none focus:border-[#0799A8]"
+                        />
+                        {errors.whatsappNumber && (
+                          <p className="text-xs text-rose-600 mt-1">{errors.whatsappNumber}</p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-[#0B3566] mb-1">
+                          Preferred Meeting Date *
+                        </label>
+                        <input
+                          type="date"
+                          min={new Date().toISOString().split('T')[0]}
+                          value={form.preferredDate}
+                          onChange={(e) => setForm({ ...form, preferredDate: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFEFF3] text-sm focus:outline-none focus:border-[#0799A8]"
+                        />
+                        {errors.preferredDate && (
+                          <p className="text-xs text-rose-600 mt-1">{errors.preferredDate}</p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-[#0B3566] mb-1">
+                          Preferred Meeting Time *
+                        </label>
+                        <input
+                          type="time"
+                          value={form.preferredTime}
+                          onChange={(e) => setForm({ ...form, preferredTime: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFEFF3] text-sm focus:outline-none focus:border-[#0799A8]"
+                        />
+                        {errors.preferredTime && (
+                          <p className="text-xs text-rose-600 mt-1">{errors.preferredTime}</p>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
                   <div>
                     <label className="block text-xs font-semibold text-[#0B3566] mb-1">
-                      Message / Query
+                      {type === 'counselling' ? 'Consultation Requirement' : 'Message / Query'}
                     </label>
                     <textarea
                       rows={3}
@@ -383,21 +484,32 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
                   <div className="pt-1 flex flex-col sm:flex-row gap-2.5">
                     <button
                       type="submit"
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#0799A8] to-[#007C91] text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
+                      disabled={submitting}
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#0799A8] to-[#007C91] text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60"
                     >
                       <Send className="w-4 h-4" />
-                      <span>{type === 'job' ? 'Submit Application' : 'Submit Enquiry'}</span>
+                      <span>
+                        {submitting
+                          ? 'Submitting...'
+                          : type === 'job'
+                            ? 'Submit Application'
+                            : type === 'counselling'
+                              ? 'Confirm Consultation Booking'
+                              : 'Submit Enquiry'}
+                      </span>
                     </button>
 
-                    <a
-                      href={getWhatsAppUrl(whatsappText)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#EAFBFD] border border-[#8AD7E0] text-[#007C91] font-semibold text-sm hover:bg-[#D6F5F9] transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>WhatsApp Instead</span>
-                    </a>
+                    {type !== 'counselling' && (
+                      <a
+                        href={getWhatsAppUrl(whatsappText)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#EAFBFD] border border-[#8AD7E0] text-[#007C91] font-semibold text-sm hover:bg-[#D6F5F9] transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        <span>WhatsApp Instead</span>
+                      </a>
+                    )}
                   </div>
                 </form>
               )}

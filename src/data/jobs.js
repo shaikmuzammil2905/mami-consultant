@@ -9,6 +9,40 @@ export const jobCategories = [
 
 export const jobs = [
   {
+    id: 'home-care-nurse-dubai',
+    title: 'Home Care Nurse – Dubai, UAE (Direct Employment Visa)',
+    profession: 'Nurse',
+    country: 'UAE',
+    location: 'Dubai, UAE',
+    experience: '1+ Years',
+    qualification: 'GNM / B.Sc Nursing',
+    employmentType: 'Full-Time',
+    authority: 'With DHA (AED 4,000) / Without DHA (AED 3,000)',
+    status: 'active',
+    createdDate: '2026-12-04',
+    closingDate: '2026-12-31',
+    shortDescription:
+      'MAMI Consultancy – Dubai Home Care recruitment. Direct employment visa with expected 1-month processing for GNM & BSc Nurses.',
+    fullDescription:
+      'Exciting Home Care Nursing opportunities in Dubai, UAE with Direct Employment Visa and fast 1-month expected processing. Open to qualified GNM and BSc Nursing professionals.',
+    requirements: [
+      'GNM or B.Sc Nursing qualification',
+      'Active nursing council registration',
+      'With DHA License: AED 4,000 (₹1,01,333 / month)',
+      'Without DHA License: AED 3,000 (₹76,000 / month)',
+    ],
+    responsibilities: [
+      'Provide compassionate home care nursing and clinical monitoring in Dubai',
+      'Coordinate care plans with supervising physicians and families',
+      'Maintain accurate patient care records',
+    ],
+    benefits: [
+      'Direct Employment Visa',
+      'Expected processing timeline: 1 Month',
+      'Accommodation & UAE employment benefits as per employer terms',
+    ],
+  },
+  {
     id: 'physiotherapist-dubai-uae',
     title: 'Licensed Physiotherapist (DHA)',
     profession: 'Physiotherapist',

@@ -2,6 +2,7 @@ import { Stethoscope, HeartPulse, Activity, Microscope } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import PageSEO from '../components/PageSEO';
 import ServiceGrid from '../components/ServiceGrid';
+import TrainingSection from '../components/TrainingSection';
 import CTASection from '../components/CTASection';
 import SectionHeading from '../components/SectionHeading';
 
@@ -43,6 +44,8 @@ export default function Services() {
       />
 
       <ServiceGrid compact={false} />
+
+      <TrainingSection />
 
       <section className="py-12 sm:py-14 bg-mami-soft-cyan">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6">

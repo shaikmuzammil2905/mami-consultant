@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero';
 import PageSEO from '../components/PageSEO';
 import { siteConfig, getWhatsAppIndiaUrl, getWhatsAppUAEUrl } from '../data/siteConfig';
 import { useSiteContent } from '../context/ContentContext';
+import ContactBusinessAndCollab from '../components/ContactBusinessAndCollab';
 
 export default function Contact() {
   const { submitInquiry } = useSiteContent();
@@ -420,6 +421,8 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <ContactBusinessAndCollab />
     </>
   );
 }

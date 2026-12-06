@@ -8,6 +8,7 @@ import JobCard from '../components/JobCard';
 import { jobs as defaultJobs, jobCategories } from '../data/jobs';
 import { getWhatsAppUrl, siteConfig } from '../data/siteConfig';
 import { useSiteContent } from '../context/ContentContext';
+import dubaiCleanPosterImg from '../assets/dubai-home-care-clean.png';
 
 export default function Career() {
   const { jobs = defaultJobs } = useSiteContent();
@@ -20,7 +21,7 @@ export default function Career() {
   // Only active/closed public jobs (never drafts)
   const visibleJobs = useMemo(() => {
     return jobs
-      .filter((j) => j.status !== 'draft')
+      .filter((j) => j.status !== 'draft' && j.status !== 'closed')
       .filter((j) => {
         const matchProf = professionFilter === 'All' || j.profession === professionFilter;
         const matchCountry = countryFilter === 'All' || j.country === countryFilter;
@@ -103,11 +104,11 @@ export default function Career() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-6"
           >
-            <div className="rounded-3xl overflow-hidden border-2 border-white shadow-2xl bg-white">
+            <div className="rounded-3xl overflow-hidden border-2 border-white shadow-2xl bg-white max-w-md mx-auto">
               <img
-                src={siteConfig.heroImages.mobilePrimary}
-                alt="Doctors, nurses and allied healthcare professionals pursuing global careers with MAMI"
-                className="w-full h-auto object-cover"
+                src={dubaiCleanPosterImg}
+                alt="MAMI Consultancy - Dubai Home Care Active Vacancies"
+                className="w-full h-auto object-contain block"
               />
             </div>
           </motion.div>

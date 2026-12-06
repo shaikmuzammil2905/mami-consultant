@@ -65,14 +65,10 @@ export default function Footer() {
             >
               {[
                 { label: 'Home', to: '/' },
-                { label: 'About Us', to: '/about' },
                 { label: 'Why Choose Us', to: '/why-choose-us' },
                 { label: 'Our Services', to: '/services' },
-                { label: 'Training', to: '/training' },
-                { label: 'Job Assistance', to: '/jobs' },
                 { label: 'Career', to: '/career' },
-                { label: 'Collaborate With MAMI', to: '/collaborate' },
-                { label: 'Candidate Registration Form', to: '/registration' },
+                { label: 'About Us', to: '/about' },
                 { label: 'Contact Us', to: '/contact' },
               ].map((item) => (
                 <li key={item.to}>
