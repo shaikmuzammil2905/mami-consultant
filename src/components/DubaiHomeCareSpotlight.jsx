@@ -8,7 +8,7 @@ import {
   Plane,
   Heart,
 } from 'lucide-react';
-import dubaiFlyerFullImg from '../assets/dubai-home-care-flyer-full.png';
+import dubaiCleanPosterImg from '../assets/dubai-home-care-clean.png';
 import { dubaiHomeCareCampaign } from '../data/businessSetup';
 
 export default function DubaiHomeCareSpotlight() {
@@ -29,7 +29,7 @@ export default function DubaiHomeCareSpotlight() {
           >
             <div className="rounded-2xl overflow-hidden border-2 border-[#BFEBF0] shadow-lg bg-[#EAFBFD]">
               <img
-                src={dubaiFlyerFullImg}
+                src={dubaiCleanPosterImg}
                 alt="Your Dubai Dream Starts with MAMI - Exciting Home Care Nursing Opportunities for GNM and BSc Nurses"
                 className="w-full h-auto object-contain block"
                 loading="lazy"
