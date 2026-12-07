@@ -1,6 +1,26 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, ArrowRight, Menu, X, Phone, MessageCircle, Sparkles, CreditCard } from 'lucide-react';
+import {
+  ChevronDown,
+  ArrowRight,
+  Menu,
+  X,
+  Phone,
+  MessageCircle,
+  Sparkles,
+  CreditCard,
+  Home,
+  ShieldCheck,
+  BriefcaseMedical,
+  GraduationCap,
+  Building2,
+  Headset,
+  Hospital,
+  Stethoscope,
+  ChartNoAxesCombined,
+  Handshake,
+  BookOpenCheck,
+} from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { siteConfig, getWhatsAppUrl } from '../data/siteConfig';
 import { useModal } from '../context/ModalContext';
@@ -20,6 +40,15 @@ const trainingLinks = [
   { label: 'All Training Programs', to: '/training' },
   { label: 'DHA / DOH / MOH Exam Prep', to: '/services/training' },
   { label: 'Mock Tests & Interview Prep', to: '/services/mock-tests' },
+];
+
+const opportunityLinks = [
+  { label: 'Hire Through MAMI', to: '/hire-through-mami', icon: BriefcaseMedical },
+  { label: 'Hospital & Clinic Setup', to: '/hospital-clinic-setup', icon: Hospital },
+  { label: 'Doctors & Healthcare Professionals', to: '/doctors-professionals', icon: Stethoscope },
+  { label: 'Healthcare Investment', to: '/healthcare-investment', icon: ChartNoAxesCombined },
+  { label: 'Business Collaboration', to: '/business-collaboration', icon: Handshake },
+  { label: 'Training & Exam Preparation', to: '/training', icon: BookOpenCheck },
 ];
 
 export default function Header() {
@@ -59,7 +88,7 @@ export default function Header() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
+    `inline-flex items-center gap-1.5 px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
       isActive
         ? 'bg-[#0799A8] text-white shadow-sm'
         : 'text-[#0B3566] hover:text-[#0799A8] hover:bg-[#EAFBFD]'
@@ -90,14 +119,16 @@ export default function Header() {
             />
           </Link>
 
-          {/* Desktop Navigation — Exact 6 Primary Items */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-2" aria-label="Main Navigation">
+          {/* Desktop Navigation — Exact 6 Primary Items + Opportunities Dropdown */}
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5" aria-label="Main Navigation">
             <NavLink to="/" end className={navLinkClass}>
-              Home
+              <Home className="w-3.5 h-3.5 shrink-0" />
+              <span>Home</span>
             </NavLink>
 
             <NavLink to="/why-choose-us" className={navLinkClass}>
-              Why Choose Us
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>Why Choose Us</span>
             </NavLink>
 
             {/* Our Services Dropdown */}
@@ -109,13 +140,14 @@ export default function Header() {
               <NavLink
                 to="/services"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-0.5 xl:gap-1 px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
+                  `inline-flex items-center gap-1 px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? 'bg-[#0799A8] text-white shadow-sm'
                       : 'text-[#0B3566] hover:text-[#0799A8] hover:bg-[#EAFBFD]'
                   }`
                 }
               >
+                <BriefcaseMedical className="w-3.5 h-3.5 shrink-0" />
                 <span>Our Services</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -147,16 +179,65 @@ export default function Header() {
               </AnimatePresence>
             </div>
 
+            {/* Business Opportunities Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => handleMouseEnter('opportunities')}
+              onMouseLeave={handleMouseLeave}
+            >
+              <button
+                type="button"
+                className="inline-flex items-center gap-1 px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold text-[#0B3566] hover:text-[#0799A8] hover:bg-[#EAFBFD] transition-all duration-200 whitespace-nowrap cursor-pointer"
+              >
+                <Hospital className="w-3.5 h-3.5 shrink-0 text-[#0799A8]" />
+                <span>Opportunities</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    openDropdown === 'opportunities' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {openDropdown === 'opportunities' && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                    transition={{ duration: 0.18 }}
+                    className="absolute left-0 top-full mt-1.5 w-72 rounded-2xl bg-white border border-[#CFEFF3] shadow-xl p-2 z-50"
+                  >
+                    {opportunityLinks.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#173B63] hover:bg-[#EAFBFD] hover:text-[#007C91] transition-colors"
+                        >
+                          <Icon className="w-4 h-4 text-[#0799A8] shrink-0" />
+                          <span>{item.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
             <NavLink to="/career" className={navLinkClass}>
-              Career
+              <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+              <span>Career</span>
             </NavLink>
 
             <NavLink to="/about" className={navLinkClass}>
-              About Us
+              <Building2 className="w-3.5 h-3.5 shrink-0" />
+              <span>About Us</span>
             </NavLink>
 
             <NavLink to="/contact" className={navLinkClass}>
-              Contact Us
+              <Headset className="w-3.5 h-3.5 shrink-0" />
+              <span>Contact Us</span>
             </NavLink>
           </nav>
 
@@ -260,24 +341,26 @@ export default function Header() {
                     end
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
+                      `flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-[15px] ${
                         isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
                       }`
                     }
                   >
-                    Home
+                    <Home className="w-4 h-4 shrink-0" />
+                    <span>Home</span>
                   </NavLink>
 
                   <NavLink
                     to="/why-choose-us"
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
+                      `flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-[15px] ${
                         isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
                       }`
                     }
                   >
-                    Why Choose Us
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <span>Why Choose Us</span>
                   </NavLink>
 
                   {/* Services collapsible */}
@@ -286,9 +369,10 @@ export default function Header() {
                       <NavLink
                         to="/services"
                         onClick={() => setMobileOpen(false)}
-                        className="flex-1 px-4 py-3 font-semibold text-[15px] text-[#0B3566]"
+                        className="flex-1 flex items-center gap-2.5 px-4 py-3 font-semibold text-[15px] text-[#0B3566]"
                       >
-                        Our Services
+                        <BriefcaseMedical className="w-4 h-4 shrink-0" />
+                        <span>Our Services</span>
                       </NavLink>
                       <button
                         type="button"
@@ -328,28 +412,76 @@ export default function Header() {
                     </AnimatePresence>
                   </div>
 
+                  {/* Mobile Business Opportunities collapsible */}
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMobileSubmenu(mobileSubmenu === 'opportunities' ? null : 'opportunities')
+                      }
+                      className="w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-[15px] text-[#0B3566] hover:bg-[#EAFBFD] cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Hospital className="w-4 h-4 text-[#0799A8] shrink-0" />
+                        <span>MAMI Opportunities</span>
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform ${
+                          mobileSubmenu === 'opportunities' ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence>
+                      {mobileSubmenu === 'opportunities' && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden pl-4 space-y-1 pb-1"
+                        >
+                          {opportunityLinks.map((item) => {
+                            const Icon = item.icon;
+                            return (
+                              <Link
+                                key={item.to}
+                                to={item.to}
+                                onClick={() => setMobileOpen(false)}
+                                className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-[#173B63] hover:bg-[#EAFBFD] hover:text-[#007C91]"
+                              >
+                                <Icon className="w-4 h-4 text-[#0799A8] shrink-0" />
+                                <span>{item.label}</span>
+                              </Link>
+                            );
+                          })}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
                   <NavLink
                     to="/career"
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
+                      `flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-[15px] ${
                         isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
                       }`
                     }
                   >
-                    Career
+                    <GraduationCap className="w-4 h-4 shrink-0" />
+                    <span>Career</span>
                   </NavLink>
 
                   <NavLink
                     to="/about"
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `block px-4 py-3 rounded-xl font-semibold text-[15px] ${
+                      `flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-[15px] ${
                         isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
                       }`
                     }
                   >
-                    About Us
+                    <Building2 className="w-4 h-4 shrink-0" />
+                    <span>About Us</span>
                   </NavLink>
 
                   <NavLink
