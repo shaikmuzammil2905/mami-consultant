@@ -119,8 +119,8 @@ export default function Header() {
             />
           </Link>
 
-          {/* Desktop Navigation — Exact 6 Primary Items + Opportunities Dropdown */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5" aria-label="Main Navigation">
+          {/* Desktop Navigation — Simple 6 Primary Items */}
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2" aria-label="Main Navigation">
             <NavLink to="/" end className={navLinkClass}>
               <Home className="w-3.5 h-3.5 shrink-0" />
               <span>Home</span>
@@ -174,52 +174,6 @@ export default function Header() {
                         {item.label}
                       </Link>
                     ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Business Opportunities Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('opportunities')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                className="inline-flex items-center gap-1 px-1.5 xl:px-2.5 2xl:px-3 py-1.5 xl:py-2 rounded-lg text-xs xl:text-[13px] 2xl:text-[14px] font-semibold text-[#0B3566] hover:text-[#0799A8] hover:bg-[#EAFBFD] transition-all duration-200 whitespace-nowrap cursor-pointer"
-              >
-                <Hospital className="w-3.5 h-3.5 shrink-0 text-[#0799A8]" />
-                <span>Opportunities</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    openDropdown === 'opportunities' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              <AnimatePresence>
-                {openDropdown === 'opportunities' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                    transition={{ duration: 0.18 }}
-                    className="absolute left-0 top-full mt-1.5 w-72 rounded-2xl bg-white border border-[#CFEFF3] shadow-xl p-2 z-50"
-                  >
-                    {opportunityLinks.map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <Link
-                          key={item.to}
-                          to={item.to}
-                          className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#173B63] hover:bg-[#EAFBFD] hover:text-[#007C91] transition-colors"
-                        >
-                          <Icon className="w-4 h-4 text-[#0799A8] shrink-0" />
-                          <span>{item.label}</span>
-                        </Link>
-                      );
-                    })}
                   </motion.div>
                 )}
               </AnimatePresence>

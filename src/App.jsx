@@ -45,6 +45,9 @@ const HospitalClinicSetup = lazy(() => import('./pages/HospitalClinicSetup'));
 const DoctorsProfessionals = lazy(() => import('./pages/DoctorsProfessionals'));
 const HealthcareInvestment = lazy(() => import('./pages/HealthcareInvestment'));
 const BusinessCollaboration = lazy(() => import('./pages/BusinessCollaboration'));
+const HospitalSetup = lazy(() => import('./pages/HospitalSetup'));
+const ClinicSetup = lazy(() => import('./pages/ClinicSetup'));
+const BusinessGrowth = lazy(() => import('./pages/BusinessGrowth'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Admin CMS Manager Pages
@@ -190,6 +193,9 @@ function AppShell() {
                 <Route path="/doctors-professionals" element={<PageTransitionWrapper><DoctorsProfessionals /></PageTransitionWrapper>} />
                 <Route path="/healthcare-investment" element={<PageTransitionWrapper><HealthcareInvestment /></PageTransitionWrapper>} />
                 <Route path="/business-collaboration" element={<PageTransitionWrapper><BusinessCollaboration /></PageTransitionWrapper>} />
+                <Route path="/hospital-setup" element={<PageTransitionWrapper><HospitalSetup /></PageTransitionWrapper>} />
+                <Route path="/clinic-setup" element={<PageTransitionWrapper><ClinicSetup /></PageTransitionWrapper>} />
+                <Route path="/business-growth" element={<PageTransitionWrapper><BusinessGrowth /></PageTransitionWrapper>} />
                 <Route path="*" element={<PageTransitionWrapper><NotFound /></PageTransitionWrapper>} />
               </Routes>
             </AnimatePresence>

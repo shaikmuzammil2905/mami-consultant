@@ -163,7 +163,7 @@ export default function HealthcareInvestment() {
               }`}
             >
               <span className="inline-block px-3 py-1 rounded-full bg-[#0B3566] text-white text-xs font-bold">
-                Option 1 • For Investors
+                A. I WANT TO INVEST IN A HEALTHCARE BUSINESS.
               </span>
               <h2 className="text-2xl font-black text-[#0B3566]">
                 Invest in Healthcare. Build the Future.
@@ -186,7 +186,7 @@ export default function HealthcareInvestment() {
               }`}
             >
               <span className="inline-block px-3 py-1 rounded-full bg-[#0799A8] text-white text-xs font-bold">
-                Option 2 • For Healthcare Entrepreneurs
+                B. I NEED INVESTMENT TO START MY HOSPITAL OR CLINIC.
               </span>
               <h2 className="text-2xl font-black text-[#0B3566]">
                 Looking for Investors to Build Your Hospital?

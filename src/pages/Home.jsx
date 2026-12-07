@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, Handshake, ShieldCheck, Calendar, BriefcaseBusiness } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Calendar, BriefcaseBusiness } from 'lucide-react';
 import Hero from '../components/Hero';
-import ExploreOpportunitiesSection from '../components/ExploreOpportunitiesSection';
+import HowCanWeHelpSection from '../components/HowCanWeHelpSection';
+import HomeCollaborationSection from '../components/HomeCollaborationSection';
 import DubaiHomeCareSpotlight from '../components/DubaiHomeCareSpotlight';
 import AboutSection from '../components/AboutSection';
 import ServiceGrid from '../components/ServiceGrid';
@@ -29,70 +29,39 @@ export default function Home() {
   return (
     <>
       <PageSEO
-        title="MAMI Consultancy | Healthcare Careers, Hospital Setup, Investment & Partnerships"
-        description="MAMI Consultancy connects healthcare professionals, hospitals, medical entrepreneurs, and investors through recruitment, exam training, hospital & clinic setup, and healthcare investment opportunities."
+        title="MAMI Consultancy | Healthcare Careers, Licensing, Hospital & Clinic Setup in UAE"
+        description="Explore Medical Jobs, Medical Licensing, Hospital & Clinic Setup in UAE, Potential Investor Connections, Business Growth, Training & Exam Preparation, and Job Assistance."
       />
 
       {/* 1. Three-Slide Hero Carousel */}
       <Hero />
 
-      {/* 2. Explore MAMI Opportunities (8 Clickable Shortcut Cards) */}
-      <ExploreOpportunitiesSection />
+      {/* 2. HOW CAN WE HELP YOU? (All 8 Major Services Immediately Visible) */}
+      <HowCanWeHelpSection />
 
-      {/* 3. Dubai Home Care Active Openings Spotlight */}
+      {/* 3. Rewritten Business & Collaboration Section (UAE Healthcare Opportunities) */}
+      <HomeCollaborationSection />
+
+      {/* 4. Dubai Home Care Active Openings Spotlight */}
       <DubaiHomeCareSpotlight />
 
-      {/* 4. Clear Company Introduction */}
+      {/* 5. Company Introduction */}
       <AboutSection />
 
-      {/* 5. Our Services Preview */}
+      {/* 6. Our Services Preview */}
       <ServiceGrid compact={true} />
 
-      {/* 6. Global Destinations & International Career Pathways */}
+      {/* 7. Global Destinations & International Career Pathways */}
       <GlobalOpportunities />
 
-      {/* 7. Training & Exam Preparation Highlight */}
+      {/* 8. Training & Exam Preparation Highlight */}
       <TrainingSection />
 
-      {/* 8. Job Assistance & Employer Recruitment Highlights */}
+      {/* 9. Job Assistance & Employer Recruitment Highlights */}
       <CareersPartnershipsSection />
 
-      {/* 9. Client Testimonials */}
+      {/* 10. Client Testimonials */}
       <TestimonialSlider />
-
-      {/* 10. Small Collaboration Glimpse */}
-      <section className="py-10 sm:py-12 bg-mami-soft-cyan">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.4 }}
-            className="rounded-3xl bg-gradient-to-r from-[#0B3566] via-[#045B6E] to-[#007C91] text-white p-6 sm:p-10 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-          >
-            <div className="space-y-2 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#EAFBFD] text-xs font-bold uppercase tracking-wider">
-                <Handshake className="w-3.5 h-3.5" />
-                <span>Business Collaboration</span>
-              </span>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-snug">
-                Collaborate With Us – We Are Ready to Collaborate With New Businesses.
-              </h2>
-              <p className="text-xs sm:text-sm text-white/85">
-                Hospitals, clinics, medical colleges, healthcare organizations, corporate sponsors, and investors — explore partnership opportunities with MAMI.
-              </p>
-            </div>
-
-            <Link
-              to="/business-collaboration"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#007C91] font-extrabold text-sm shadow-lg hover:bg-[#EAFBFD] transition-all shrink-0 group"
-            >
-              <span>Explore Collaboration</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
-        </div>
-      </section>
 
       {/* 11. Why Choose Us Preview */}
       <section className="py-12 sm:py-14 bg-white">

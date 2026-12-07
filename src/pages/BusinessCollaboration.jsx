@@ -1,40 +1,46 @@
 import { useState, useRef } from 'react';
-import { Handshake, CheckCircle2, Send, ArrowRight } from 'lucide-react';
+import { Handshake, CheckCircle2, Send, ArrowRight, Users, Sparkles } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import PageSEO from '../components/PageSEO';
 import { submitCollaborationRequirement } from '../services/submissionService';
 
-const PARTNERSHIP_TYPES = [
-  'Hospital Partnerships',
-  'Clinic Partnerships',
-  'Healthcare Recruitment Partnerships',
-  'Medical Institution Partnerships',
-  'Corporate Sponsorships',
-  'Strategic Investments',
-  'Healthcare Business Collaborations',
+const WHO_SHOULD_COLLABORATE = [
+  'Healthcare Entrepreneurs',
+  'Doctors and Medical Professionals',
+  'Healthcare Investors',
+  'Existing Hospitals and Clinics',
+  'Healthcare Businesses',
+  'Businesses Seeking Strategic Growth',
 ];
 
-const ORGANIZATION_TYPES = [
-  'Hospital',
-  'Clinic',
-  'Medical College',
-  'Healthcare Group',
-  'Medical Equipment Company',
-  'Healthcare Service Provider',
-  'Corporate Sponsor / Investor',
-  'New Healthcare Business',
+const COLLABORATION_SUPPORT = [
+  'Business Networking',
+  'Potential Investor Introductions',
+  'Strategic Business Planning',
+  'Business Growth Guidance',
+  'Social Media Support',
+  'Healthcare Business Development',
+];
+
+const BUSINESS_TYPES = [
+  'Hospital / Multi-Specialty Hospital',
+  'Medical Clinic / Polyclinic',
+  'Doctor / Medical Professional',
+  'Healthcare Entrepreneur / Startup',
+  'Healthcare Investor / Investment Group',
+  'Healthcare Service / Equipment Business',
+  'Other Healthcare Business',
 ];
 
 export default function BusinessCollaboration() {
   const [form, setForm] = useState({
+    fullName: '',
     organizationName: '',
-    contactPerson: '',
-    designation: '',
+    contactNumber: '',
     email: '',
-    mobile: '',
-    organizationType: ORGANIZATION_TYPES[0],
-    collaborationInterest: PARTNERSHIP_TYPES[0],
-    message: '',
+    businessType: BUSINESS_TYPES[0],
+    supportLookingFor: COLLABORATION_SUPPORT[0],
+    additionalMessage: '',
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -44,12 +50,10 @@ export default function BusinessCollaboration() {
 
   const validate = () => {
     const next = {};
-    if (!form.organizationName.trim()) next.organizationName = 'Organization / Company Name is required.';
-    if (!form.contactPerson.trim()) next.contactPerson = 'Contact Person is required.';
-    if (!form.designation.trim()) next.designation = 'Designation is required.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = 'Valid Email Address is required.';
-    if (form.mobile.replace(/\D/g, '').length < 8) next.mobile = 'Valid Mobile Number is required.';
-    if (!form.message.trim()) next.message = 'Message is required.';
+    if (!form.fullName.trim()) next.fullName = 'Full Name is required.';
+    if (!form.organizationName.trim()) next.organizationName = 'Business / Organization Name is required.';
+    if (form.contactNumber.replace(/\D/g, '').length < 8) next.contactNumber = 'Valid Contact Number is required.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = 'Valid Email is required.';
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -64,34 +68,33 @@ export default function BusinessCollaboration() {
     try {
       const res = await submitCollaborationRequirement({
         organizationName: form.organizationName,
-        contactPerson: form.contactPerson,
-        designation: form.designation,
+        contactPerson: form.fullName,
+        designation: 'Collaboration Enquiry',
         email: form.email,
-        mobile: form.mobile,
-        location: 'Global / India / UAE',
-        organizationType: form.organizationType,
+        mobile: form.contactNumber,
+        location: 'UAE / India / Global',
+        organizationType: form.businessType,
         peopleRequired: 1,
-        employeeTypes: form.collaborationInterest,
-        jobPosition: form.collaborationInterest,
-        qualification: 'Partnership',
+        employeeTypes: form.supportLookingFor,
+        jobPosition: form.supportLookingFor,
+        qualification: 'Business Collaboration',
         experience: 'N/A',
-        preferredLocation: 'India / UAE / Global',
-        joiningTimeline: 'Partnership Discussion',
-        additionalRequirements: form.message,
+        preferredLocation: 'UAE / India',
+        joiningTimeline: 'Strategic Collaboration',
+        additionalRequirements: form.additionalMessage || `Support requested: ${form.supportLookingFor}`,
       });
       setRefId(res.requirementId || 'MAMI-REQ');
       setForm({
+        fullName: '',
         organizationName: '',
-        contactPerson: '',
-        designation: '',
+        contactNumber: '',
         email: '',
-        mobile: '',
-        organizationType: ORGANIZATION_TYPES[0],
-        collaborationInterest: PARTNERSHIP_TYPES[0],
-        message: '',
+        businessType: BUSINESS_TYPES[0],
+        supportLookingFor: COLLABORATION_SUPPORT[0],
+        additionalMessage: '',
       });
     } catch (err) {
-      setSubmitError(err.message || 'Unable to submit partnership request.');
+      setSubmitError(err.message || 'Unable to submit collaboration enquiry.');
     } finally {
       setSubmitting(false);
       submittingRef.current = false;
@@ -101,67 +104,84 @@ export default function BusinessCollaboration() {
   return (
     <>
       <PageSEO
-        title="Business Collaboration | Partner With MAMI Consultancy"
-        description="We welcome hospitals, clinics, healthcare organizations, medical professionals, investors, sponsors, and new businesses interested in building meaningful healthcare partnerships."
+        title="Collaborate With MAMI | Healthcare Business & Strategic Growth Partnerships"
+        description="Who should collaborate with MAMI and what support can they expect? Business networking, potential investor introductions, strategic planning, and social media support."
       />
 
       <PageHero
-        badge="Partnerships • Sponsorships • Institutional Tie-Ups"
-        title="LET'S COLLABORATE WITH MAMI"
-        subtitle="We welcome hospitals, clinics, healthcare organizations, medical professionals, investors, sponsors, and new businesses interested in building meaningful healthcare partnerships."
-        breadcrumbs={[{ label: 'Business Collaboration' }]}
+        badge="Strategic Healthcare Partnerships"
+        title="COLLABORATE WITH MAMI"
+        subtitle="Who should collaborate with MAMI and what support can they expect? Explore business networking, potential investor introductions, strategic planning, and healthcare business growth."
+        breadcrumbs={[{ label: 'Collaborate With MAMI' }]}
       >
         <button
           type="button"
-          onClick={() => document.getElementById('partner-form')?.scrollIntoView({ behavior: 'smooth' })}
+          onClick={() => document.getElementById('collab-form')?.scrollIntoView({ behavior: 'smooth' })}
           className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-mami-gradient text-white font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
         >
           <Handshake className="w-4 h-4" />
-          <span>Become a MAMI Partner</span>
+          <span>Collaborate With MAMI</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </PageHero>
 
       <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left: Who Should Collaborate + Actual Support */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-mami-soft-cyan border border-[#CFEFF3] p-6 sm:p-8 space-y-4">
-              <Handshake className="w-8 h-8 text-[#0799A8]" />
-              <h2 className="text-2xl font-extrabold text-[#0B3566]">
-                MAMI is Open to Strategic Partnerships
-              </h2>
+            <div className="rounded-3xl bg-mami-soft-cyan border border-[#CFEFF3] p-6 sm:p-7 space-y-4">
+              <div className="flex items-center gap-2.5">
+                <Users className="w-5 h-5 text-[#0799A8]" />
+                <h2 className="text-lg font-extrabold text-[#0B3566]">Who Should Collaborate With MAMI?</h2>
+              </div>
               <div className="space-y-2.5">
-                {PARTNERSHIP_TYPES.map((p) => (
-                  <div key={p} className="flex items-start gap-2.5 text-sm font-semibold text-[#0B3566]">
+                {WHO_SHOULD_COLLABORATE.map((item) => (
+                  <div key={item} className="flex items-start gap-2.5 text-sm font-semibold text-[#0B3566]">
                     <CheckCircle2 className="w-4 h-4 text-[#0799A8] shrink-0 mt-0.5" />
-                    <span>{p}</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-3xl bg-[#0B3566] text-white p-6 sm:p-7 space-y-4 shadow-md">
+              <div className="flex items-center gap-2.5">
+                <Sparkles className="w-5 h-5 text-[#8AD7E0]" />
+                <h2 className="text-lg font-extrabold text-white">What Support Can You Expect?</h2>
+              </div>
+              <div className="space-y-2.5">
+                {COLLABORATION_SUPPORT.map((item) => (
+                  <div key={item} className="flex items-start gap-2.5 text-sm text-white/95">
+                    <CheckCircle2 className="w-4 h-4 text-[#8AD7E0] shrink-0 mt-0.5" />
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div id="partner-form" className="lg:col-span-7 card-mami rounded-3xl p-6 sm:p-8 border-2 border-[#CFEFF3]">
+          {/* Right: Exact Collaboration Enquiry Form */}
+          <div id="collab-form" className="lg:col-span-7 card-mami rounded-3xl p-6 sm:p-8 border-2 border-[#CFEFF3]">
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B3566] mb-1">
-              Become a MAMI Partner
+              Collaboration Enquiry Form
             </h2>
             <p className="text-xs sm:text-sm text-[#60758A] mb-6">
-              Submit your organization details below. All collaboration enquiries are saved for our admin partnership team.
+              Share your business details and the support you are looking for. Enquiries are saved directly for our partnership team.
             </p>
 
             {refId ? (
               <div className="py-10 text-center space-y-4">
                 <CheckCircle2 className="w-12 h-12 text-[#0799A8] mx-auto" />
-                <h3 className="text-xl font-extrabold text-[#0B3566]">Partnership Request Recorded</h3>
+                <h3 className="text-xl font-extrabold text-[#0B3566]">Collaboration Request Saved</h3>
                 <p className="text-sm text-[#173B63]/85">
-                  Thank you! Your collaboration request has been saved (Ref: <strong>{refId}</strong>).
+                  Thank you! Your collaboration enquiry has been saved for our team (Ref: <strong>{refId}</strong>).
                 </p>
                 <button
                   type="button"
                   onClick={() => setRefId('')}
                   className="px-6 py-2.5 rounded-full bg-mami-gradient text-white font-bold text-xs cursor-pointer"
                 >
-                  Submit Another Request
+                  Submit Another Enquiry
                 </button>
               </div>
             ) : (
@@ -174,8 +194,18 @@ export default function BusinessCollaboration() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
+                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Full Name *</label>
+                    <input
+                      type="text"
+                      value={form.fullName}
+                      onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#CFEFF3] text-sm"
+                    />
+                    {errors.fullName && <p className="text-xs text-rose-600 mt-1">{errors.fullName}</p>}
+                  </div>
+                  <div>
                     <label className="block text-xs font-semibold text-[#0B3566] mb-1">
-                      Organization / Company Name *
+                      Business / Organization Name *
                     </label>
                     <input
                       type="text"
@@ -185,31 +215,21 @@ export default function BusinessCollaboration() {
                     />
                     {errors.organizationName && <p className="text-xs text-rose-600 mt-1">{errors.organizationName}</p>}
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Contact Person *</label>
-                    <input
-                      type="text"
-                      value={form.contactPerson}
-                      onChange={(e) => setForm({ ...form, contactPerson: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#CFEFF3] text-sm"
-                    />
-                    {errors.contactPerson && <p className="text-xs text-rose-600 mt-1">{errors.contactPerson}</p>}
-                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Designation *</label>
+                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Contact Number *</label>
                     <input
-                      type="text"
-                      value={form.designation}
-                      onChange={(e) => setForm({ ...form, designation: e.target.value })}
+                      type="tel"
+                      value={form.contactNumber}
+                      onChange={(e) => setForm({ ...form, contactNumber: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl border border-[#CFEFF3] text-sm"
                     />
-                    {errors.designation && <p className="text-xs text-rose-600 mt-1">{errors.designation}</p>}
+                    {errors.contactNumber && <p className="text-xs text-rose-600 mt-1">{errors.contactNumber}</p>}
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Email Address *</label>
+                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Email *</label>
                     <input
                       type="email"
                       value={form.email}
@@ -218,54 +238,46 @@ export default function BusinessCollaboration() {
                     />
                     {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Mobile Number *</label>
-                    <input
-                      type="tel"
-                      value={form.mobile}
-                      onChange={(e) => setForm({ ...form, mobile: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#CFEFF3] text-sm"
-                    />
-                    {errors.mobile && <p className="text-xs text-rose-600 mt-1">{errors.mobile}</p>}
-                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Organization Type *</label>
+                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Your Business Type *</label>
                     <select
-                      value={form.organizationType}
-                      onChange={(e) => setForm({ ...form, organizationType: e.target.value })}
+                      value={form.businessType}
+                      onChange={(e) => setForm({ ...form, businessType: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFEFF3] text-sm bg-white"
                     >
-                      {ORGANIZATION_TYPES.map((t) => (
+                      {BUSINESS_TYPES.map((t) => (
                         <option key={t}>{t}</option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">Collaboration Interest *</label>
+                    <label className="block text-xs font-semibold text-[#0B3566] mb-1">
+                      What Support Are You Looking For? *
+                    </label>
                     <select
-                      value={form.collaborationInterest}
-                      onChange={(e) => setForm({ ...form, collaborationInterest: e.target.value })}
+                      value={form.supportLookingFor}
+                      onChange={(e) => setForm({ ...form, supportLookingFor: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFEFF3] text-sm bg-white"
                     >
-                      {PARTNERSHIP_TYPES.map((t) => (
-                        <option key={t}>{t}</option>
+                      {COLLABORATION_SUPPORT.map((s) => (
+                        <option key={s}>{s}</option>
                       ))}
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#0B3566] mb-1">Message *</label>
+                  <label className="block text-xs font-semibold text-[#0B3566] mb-1">Additional Message</label>
                   <textarea
                     rows={4}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    value={form.additionalMessage}
+                    onChange={(e) => setForm({ ...form, additionalMessage: e.target.value })}
+                    placeholder="Share any details about your healthcare business, goals, or timeline..."
                     className="w-full px-4 py-2.5 rounded-xl border border-[#CFEFF3] text-sm"
                   />
-                  {errors.message && <p className="text-xs text-rose-600 mt-1">{errors.message}</p>}
                 </div>
 
                 <button
@@ -274,7 +286,7 @@ export default function BusinessCollaboration() {
                   className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-mami-gradient text-white font-bold text-sm shadow-md cursor-pointer disabled:opacity-60"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{submitting ? 'Submitting...' : 'Become a MAMI Partner'}</span>
+                  <span>{submitting ? 'Submitting...' : 'Submit Collaboration Enquiry'}</span>
                 </button>
               </form>
             )}

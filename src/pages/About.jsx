@@ -28,56 +28,86 @@ export default function About() {
         breadcrumbs={[{ label: 'About Us' }]}
       />
 
-      {/* A. About the Consultancy */}
+      {/* A. Company Information Only (Who We Are, Background, Mission, Vision, What We Do) */}
       <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-5"
-          >
-            <div className="rounded-3xl overflow-hidden border-2 border-[#CFEFF3] shadow-lg">
-              <img
-                src={aboutImg}
-                alt="MAMI Career Consultant international healthcare vision"
-                className="w-full aspect-[4/3] object-cover"
-              />
-            </div>
-          </motion.div>
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-5"
+            >
+              <div className="rounded-3xl overflow-hidden border-2 border-[#CFEFF3] shadow-lg">
+                <img
+                  src={aboutImg}
+                  alt="MAMI Career Consultant international healthcare vision"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              </div>
+            </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 space-y-4"
-          >
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3566]">
-              Who We <span className="text-[#0799A8]">Are</span>
-            </h2>
-            <p className="text-sm sm:text-base text-[#173B63]/90 leading-relaxed">
-              <strong>MAMI Career Consultant</strong> (with MAMI Career Consultant &amp; Physio Care) is an international healthcare career and business consultancy led by <strong>{siteConfig.owner}</strong>.
-            </p>
-            <p className="text-sm sm:text-base text-[#173B63]/90 leading-relaxed">
-              We support doctors, nurses, physiotherapists, and allied healthcare professionals through international licensing, registration, exam training, documentation, and global job assistance, while guiding healthcare entrepreneurs and clinics on setup and expansion.
-            </p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => openModal('counselling', { source: 'About Us Page' })}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-mami-gradient text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
-              >
-                <Calendar className="w-4 h-4" />
-                <span>BOOK CONSULTATION</span>
-              </button>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-7 space-y-4"
+            >
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3566]">
+                Who We <span className="text-[#0799A8]">Are</span> &amp; Company Background
+              </h2>
+              <p className="text-sm sm:text-base text-[#173B63]/90 leading-relaxed">
+                <strong>MAMI Career Consultant</strong> (MAMI Group) is an international healthcare career, licensing, and medical business consultancy connecting healthcare professionals, hospitals, medical entrepreneurs, and investors across India, Dubai, UAE, and global markets.
+              </p>
+              <p className="text-sm sm:text-base text-[#173B63]/90 leading-relaxed">
+                <strong>What We Do:</strong> We provide structured guidance for medical jobs, healthcare licensing (DHA, DOH, MOH, Prometric), exam training, job assistance, hospital and clinic setup consultancy in the UAE, potential investor introductions, and strategic healthcare business growth.
+              </p>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => openModal('counselling', { source: 'About Us Page' })}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-mami-gradient text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>BOOK CONSULTATION</span>
+                </button>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Mission & Vision */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="card-mami rounded-3xl p-6 sm:p-8 space-y-2.5 bg-[#F8FCFD]">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#EAFBFD] text-[#007C91] text-xs font-extrabold">
+                OUR MISSION
+              </span>
+              <p className="text-sm sm:text-base text-[#173B63] leading-relaxed font-medium">
+                To empower healthcare professionals, entrepreneurs, and organizations with genuine career guidance, transparent licensing support, and strategic healthcare business connections.
+              </p>
             </div>
-          </motion.div>
+            <div className="card-mami rounded-3xl p-6 sm:p-8 space-y-2.5 bg-[#F8FCFD]">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#EAFBFD] text-[#007C91] text-xs font-extrabold">
+                OUR VISION
+              </span>
+              <p className="text-sm sm:text-base text-[#173B63] leading-relaxed font-medium">
+                To be a trusted international healthcare consultancy recognized for ethical guidance, medical career support, and meaningful hospital &amp; clinic growth across the UAE and global markets.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* B. Founder Profile & Leadership */}
+      {/* B. MEET OUR FOUNDER & DIRECTOR (Separate Section) */}
+      <div className="bg-mami-soft-cyan pt-12 text-center px-4">
+        <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-[#CFEFF3] text-[#007C91] text-xs font-extrabold uppercase tracking-wider mb-2">
+          Leadership
+        </span>
+        <h2 className="text-3xl sm:text-4xl font-black text-[#0B3566]">
+          MEET OUR FOUNDER &amp; DIRECTOR
+        </h2>
+      </div>
       <FounderSection />
       <MedicalLeadershipSection />
 

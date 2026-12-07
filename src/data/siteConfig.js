@@ -63,7 +63,7 @@ export const siteConfig = {
       description:
         'We connect healthcare professionals, hospitals, medical entrepreneurs, and investors through professional consultancy and strategic support.',
       primaryCta: { label: 'Explore Our Services', to: '/services' },
-      secondaryCta: { label: 'Explore Business Opportunities', to: '/#explore-opportunities' },
+      secondaryCta: { label: 'Explore Business Opportunities', to: '/#how-can-we-help' },
       usePrimaryBackdrop: true,
     },
     {
@@ -89,7 +89,7 @@ export const siteConfig = {
       tagline: 'Hospital & Clinic Setup • Medical Investors • Strategic Partners',
       description:
         'Planning to establish a hospital or clinic? Looking for medical investors or strategic partners? MAMI helps connect the right people and opportunities.',
-      primaryCta: { label: 'Explore Hospital Setup', to: '/hospital-clinic-setup' },
+      primaryCta: { label: 'Explore Hospital Setup', to: '/hospital-setup' },
       secondaryCta: { label: 'Investment Opportunities', to: '/healthcare-investment' },
       usePrimaryBackdrop: false,
       slideKey: 'business',
