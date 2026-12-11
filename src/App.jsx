@@ -39,6 +39,7 @@ const CollaborateRequirement = lazy(() => import('./pages/CollaborateRequirement
 const Contact = lazy(() => import('./pages/Contact'));
 const Enquiry = lazy(() => import('./pages/Enquiry'));
 const Registration = lazy(() => import('./pages/Registration'));
+const PayPage = lazy(() => import('./pages/PayPage'));
 const BusinessSetup = lazy(() => import('./pages/BusinessSetup'));
 const HireThroughMami = lazy(() => import('./pages/HireThroughMami'));
 const HospitalClinicSetup = lazy(() => import('./pages/HospitalClinicSetup'));
@@ -186,6 +187,7 @@ function AppShell() {
                 <Route path="/registration" element={<PageTransitionWrapper><Registration /></PageTransitionWrapper>} />
                 <Route path="/registration-form" element={<PageTransitionWrapper><Registration /></PageTransitionWrapper>} />
                 <Route path="/register" element={<PageTransitionWrapper><Registration /></PageTransitionWrapper>} />
+                <Route path="/2pay" element={<PageTransitionWrapper><PayPage /></PageTransitionWrapper>} />
                 <Route path="/business-setup" element={<PageTransitionWrapper><BusinessSetup /></PageTransitionWrapper>} />
                 <Route path="/uae-expansion" element={<PageTransitionWrapper><BusinessSetup /></PageTransitionWrapper>} />
                 <Route path="/hire-through-mami" element={<PageTransitionWrapper><HireThroughMami /></PageTransitionWrapper>} />

@@ -44,7 +44,61 @@ export default function ApplicationsManager() {
 
   useEffect(() => {
     fetchApplications();
+
+    // Real-time subscription so newly submitted registrations appear immediately without manual refresh
+    const channel = supabase
+      .channel('career_applications_realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'career_applications' },
+        () => {
+          fetchApplications();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [statusFilter]);
+
+  const openDataUrlInNewTab = (dataUrl) => {
+    try {
+      const [header, base64] = dataUrl.split(',');
+      const mimeMatch = header.match(/data:([^;]+);/);
+      const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      const blob = new Blob([bytes], { type: mime });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank', 'noopener,noreferrer');
+    } catch {
+      window.open(dataUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const handleViewResume = (app) => {
+    if (!app?.resume_storage_path) return;
+    if (app.resume_storage_path.startsWith('data:')) {
+      openDataUrlInNewTab(app.resume_storage_path);
+    } else {
+      window.open(app.resume_storage_path, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const handleDownloadResume = (app) => {
+    if (!app?.resume_storage_path) return;
+    const fileName = app.resume_filename || `${(app.full_name || 'candidate').replace(/\s+/g, '_')}_resume.pdf`;
+    const link = document.createElement('a');
+    link.href = app.resume_storage_path;
+    link.download = fileName;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   const handleStatusChange = async (id, newStatus) => {
     try {
@@ -230,19 +284,38 @@ export default function ApplicationsManager() {
 
                     <td className="py-3 px-4">
                       {app.resume_storage_path ? (
-                        <a
-                          href={app.resume_storage_path}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0799A8] hover:underline"
-                        >
-                          <FileDown className="w-3.5 h-3.5" />
-                          <span className="truncate max-w-[100px]">
-                            {app.resume_filename || 'Download CV'}
+                        <div className="space-y-1">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">
+                            Uploaded
                           </span>
-                        </a>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleViewResume(app)}
+                              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0B3566] hover:text-[#0799A8] cursor-pointer"
+                              title="View Resume"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>View</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDownloadResume(app)}
+                              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0799A8] hover:underline cursor-pointer"
+                              title={`Download ${app.resume_filename || 'Resume'}`}
+                            >
+                              <FileDown className="w-3.5 h-3.5" />
+                              <span>Download</span>
+                            </button>
+                          </div>
+                          {app.resume_filename && (
+                            <p className="text-[10px] text-gray-500 truncate max-w-[140px]">
+                              {app.resume_filename}
+                            </p>
+                          )}
+                        </div>
                       ) : (
-                        <span className="text-[11px] text-gray-400">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 text-[10px] font-semibold">
                           {app.resume_filename || 'No file attached'}
                         </span>
                       )}
@@ -356,6 +429,38 @@ export default function ApplicationsManager() {
                 <span className="text-gray-400 block text-[10px] font-bold uppercase">Preferred Location</span>
                 <span className="font-bold text-[#0799A8]">{selectedApp.preferred_location}</span>
               </div>
+            </div>
+
+            {/* Resume Preview & Download Box */}
+            <div className="p-3.5 bg-[#EAFBFD]/60 rounded-xl border border-[#CFEFF3] flex items-center justify-between gap-3">
+              <div>
+                <span className="text-[10px] font-bold uppercase text-[#007C91] block">
+                  Resume Document ({selectedApp.resume_storage_path ? 'Uploaded' : 'Not Attached'})
+                </span>
+                <span className="text-xs font-bold text-[#0B3566] break-all">
+                  {selectedApp.resume_filename || 'No file attached'}
+                </span>
+              </div>
+              {selectedApp.resume_storage_path && (
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleViewResume(selectedApp)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-[#CFEFF3] text-[#0B3566] text-xs font-bold hover:bg-[#EAFBFD] cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>View Resume</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadResume(selectedApp)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0799A8] text-white text-xs font-bold hover:bg-[#007C91] cursor-pointer"
+                  >
+                    <FileDown className="w-3.5 h-3.5" />
+                    <span>Download</span>
+                  </button>
+                </div>
+              )}
             </div>
 
             {selectedApp.message && (

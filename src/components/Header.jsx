@@ -104,10 +104,10 @@ export default function Header() {
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-3 sm:px-5 2xl:px-8 flex items-center justify-between gap-2 xl:gap-3">
-          {/* Brand Logo — zero white patch */}
+          {/* Brand Logo + Urdu Branding (مامی کنسلٹنٹ) */}
           <Link
             to="/"
-            className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0799A8] rounded-lg"
+            className="flex items-center gap-2 sm:gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0799A8] rounded-lg"
             aria-label="MAMI Career Consultant Home"
           >
             <img
@@ -117,6 +117,14 @@ export default function Header() {
                 scrolled ? 'h-9 xl:h-11 2xl:h-12' : 'h-10 xl:h-12 2xl:h-13'
               }`}
             />
+            <span
+              dir="rtl"
+              lang="ur"
+              style={{ fontFamily: "'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif" }}
+              className="text-sm sm:text-base xl:text-lg font-bold text-[#0B3566] leading-relaxed tracking-normal select-none whitespace-nowrap pl-1 border-l border-[#CFEFF3]"
+            >
+              مامی کنسلٹنٹ
+            </span>
           </Link>
 
           {/* Desktop Navigation — Simple 6 Primary Items */}
@@ -219,7 +227,7 @@ export default function Header() {
               to="/registration"
               className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-black text-xs shadow-sm hover:opacity-95 transition-all active:scale-95"
             >
-              <CreditCard className="w-3.5 h-3.5 text-amber-100 shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-amber-100 shrink-0" />
               <span>Register</span>
             </NavLink>
 
@@ -262,11 +270,21 @@ export default function Header() {
             >
               <div>
                 <div className="flex items-center justify-between px-5 py-4 border-b border-[#EAFBFD]">
-                  <img
-                    src={siteConfig.logo}
-                    alt="MAMI Career Consultant"
-                    className="h-11 w-auto object-contain"
-                  />
+                  <div className="flex items-center gap-2">
+                    <img
+                      src={siteConfig.logo}
+                      alt="MAMI Career Consultant"
+                      className="h-11 w-auto object-contain"
+                    />
+                    <span
+                      dir="rtl"
+                      lang="ur"
+                      style={{ fontFamily: "'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif" }}
+                      className="text-sm font-bold text-[#0B3566] leading-relaxed whitespace-nowrap pl-1.5 border-l border-[#CFEFF3]"
+                    >
+                      مامی کنسلٹنٹ
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setMobileOpen(false)}

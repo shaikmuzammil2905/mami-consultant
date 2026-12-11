@@ -57,6 +57,22 @@ export default function Contact() {
           sourcePage: `Contact Page (${form.whatsappDestination.toUpperCase()} WhatsApp)`,
         });
 
+        fetch('/api/admin-notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'query',
+            name: form.name,
+            phone: form.phone,
+            email: form.email,
+            profession: form.profession,
+            service: form.service,
+            country: form.country,
+            message: form.message,
+            sourcePage: 'Contact Page',
+          }),
+        }).catch(() => {});
+
         // Directly integrate and redirect to the chosen WhatsApp number with formatted inquiry
         const waMsg = buildWhatsAppMessage();
         const waUrl =

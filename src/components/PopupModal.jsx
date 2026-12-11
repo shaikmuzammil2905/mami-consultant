@@ -122,6 +122,22 @@ export default function PopupModal({ isOpen, type, payload, onClose }) {
         sourcePage: type === 'counselling' ? 'Book Consultation' : `Popup Modal: ${type}`,
       });
 
+      fetch('/api/admin-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: type === 'counselling' ? 'consultation' : 'query',
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          profession: form.profession,
+          service: payload?.serviceName || payload?.courseName || form.service,
+          country: payload?.country || form.country,
+          message: enrichedMessage,
+          sourcePage: type === 'counselling' ? 'Book Consultation' : `Popup Modal: ${type}`,
+        }),
+      }).catch(() => {});
+
       if (type === 'counselling' && form.whatsappNumber) {
         try {
           const waRes = await fetch('/api/whatsapp-confirm', {

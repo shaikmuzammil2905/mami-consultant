@@ -119,7 +119,8 @@ export default async function handler(req, res) {
       }
     }
 
-    if (process.env.RESEND_API_KEY && process.env.MAMI_ADMIN_EMAIL) {
+    const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || process.env.MAMI_ADMIN_EMAIL;
+    if (process.env.RESEND_API_KEY && adminEmail) {
       await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -128,7 +129,7 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           from: process.env.RESEND_FROM_EMAIL || 'MAMI Partnerships <onboarding@resend.dev>',
-          to: [process.env.MAMI_ADMIN_EMAIL],
+          to: [adminEmail],
           subject: `New Partner Hiring Requirement: ${record.organization_name} (${requirementRef})`,
           text: `Requirement Ref: ${requirementRef}\nOrganization: ${record.organization_name} (${record.organization_type})\nContact: ${record.contact_person} (${record.designation})\nPeople Required: ${record.people_required}\nEmployee Types: ${record.employee_types.join(', ')}\nPosition: ${record.job_position}\nPreferred Location: ${record.preferred_location}\nTimeline: ${record.joining_timeline}\nEmail: ${record.email}\nMobile: ${record.mobile}`,
         }),
