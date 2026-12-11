@@ -110,6 +110,33 @@ export default function WhyChooseUs() {
         </button>
       </PageHero>
 
+      {/* Moved Consultation Section: Immediately Below Second Page Introduction */}
+      <section className="py-10 sm:py-12 bg-mami-soft-cyan border-b border-[#CFEFF3]">
+        <div className="max-w-[960px] mx-auto px-4 sm:px-6">
+          <div className="rounded-3xl bg-white border-2 border-[#CFEFF3] p-7 sm:p-10 text-center shadow-lg space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#EAFBFD] text-[#0799A8] flex items-center justify-center mx-auto">
+              <BriefcaseBusiness className="w-6 h-6" />
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0B3566]">
+              Discuss Your Career in Hospital Setup and Partnership
+            </h2>
+            <p className="text-sm sm:text-base text-[#60758A] max-w-xl mx-auto">
+              Schedule a one-on-one consultation with our advisory team to discuss your healthcare career, hospital or clinic setup plans, or strategic partnership goals.
+            </p>
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => openModal('counselling', { source: 'Why Choose Us Consultation' })}
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-mami-gradient text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
+              >
+                <Calendar className="w-4 h-4" />
+                <span>Book a Consultation</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Company Strengths Grid */}
       <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 space-y-10">
