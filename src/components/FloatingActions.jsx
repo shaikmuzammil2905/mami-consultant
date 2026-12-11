@@ -100,7 +100,7 @@ export default function FloatingActions() {
         )}
       </AnimatePresence>
 
-      {/* Floating WhatsApp & Call shortcuts only — payment is exclusively in Footer Quick Links (2Pay) */}
+      {/* Floating WhatsApp & Call shortcuts only — payment is exclusively in Footer Quick Links (To Pay) */}
 
       {/* Direct Phone Dial Button (India default) */}
       <a

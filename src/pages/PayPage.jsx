@@ -87,11 +87,11 @@ export default function PayPage() {
         name: form.fullName,
         phone: form.mobile,
         email: form.email || 'not-provided@mami.in',
-        profession: '2Pay Payment',
-        service: '2Pay UPI Payment Verification',
+        profession: 'To Pay Payment',
+        service: 'To Pay UPI Payment Verification',
         country: 'India / UAE',
-        message: `[2PAY PAYMENT] Ref: ${payRef} | UTR / Txn ID: ${form.utrNumber} | Amount: Rs. ${form.amountPaid} | Remarks: ${form.remarks || 'None'}`,
-        sourcePage: '2Pay Payment Page',
+        message: `[TO PAY PAYMENT] Ref: ${payRef} | UTR / Txn ID: ${form.utrNumber} | Amount: Rs. ${form.amountPaid} | Remarks: ${form.remarks || 'None'}`,
+        sourcePage: 'To Pay Payment Page',
       });
       setSubmittedRef(payRef);
     } catch {
@@ -103,7 +103,7 @@ export default function PayPage() {
 
   const buildWhatsAppMessage = (refId) =>
     encodeURIComponent(
-      `*2PAY PAYMENT VERIFICATION — MAMI CONSULTANT*\n\n` +
+      `*TO PAY PAYMENT VERIFICATION — MAMI CONSULTANT*\n\n` +
         `• Reference: ${refId}\n` +
         `• Name: ${form.fullName}\n` +
         `• Mobile: ${form.mobile}\n` +
@@ -117,14 +117,14 @@ export default function PayPage() {
   return (
     <>
       <PageSEO
-        title="2Pay | Official UPI Payment | MAMI Consultant"
+        title="To Pay | Official UPI Payment | MAMI Consultant"
         description="Complete your payment to M/S. MAMI Tour and Travels via official ICICI Bank UPI QR code and submit transaction verification."
       />
       <PageHero
         badge="Official UPI Payment Portal"
-        title="2Pay – UPI Payment &amp; Verification"
+        title="To Pay – UPI Payment &amp; Verification"
         subtitle="Scan the official ICICI Bank UPI QR code below and submit your UTR / transaction reference for verification."
-        breadcrumbs={[{ label: '2Pay' }]}
+        breadcrumbs={[{ label: 'To Pay' }]}
       />
 
       <section className="py-10 sm:py-16 bg-[#F4FCFD]">

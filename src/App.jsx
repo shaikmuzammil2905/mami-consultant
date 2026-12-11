@@ -187,7 +187,7 @@ function AppShell() {
                 <Route path="/registration" element={<PageTransitionWrapper><Registration /></PageTransitionWrapper>} />
                 <Route path="/registration-form" element={<PageTransitionWrapper><Registration /></PageTransitionWrapper>} />
                 <Route path="/register" element={<PageTransitionWrapper><Registration /></PageTransitionWrapper>} />
-                <Route path="/2pay" element={<PageTransitionWrapper><PayPage /></PageTransitionWrapper>} />
+                <Route path="/to-pay" element={<PageTransitionWrapper><PayPage /></PageTransitionWrapper>} />
                 <Route path="/business-setup" element={<PageTransitionWrapper><BusinessSetup /></PageTransitionWrapper>} />
                 <Route path="/uae-expansion" element={<PageTransitionWrapper><BusinessSetup /></PageTransitionWrapper>} />
                 <Route path="/hire-through-mami" element={<PageTransitionWrapper><HireThroughMami /></PageTransitionWrapper>} />

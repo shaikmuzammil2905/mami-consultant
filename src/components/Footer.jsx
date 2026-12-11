@@ -70,7 +70,7 @@ export default function Footer() {
                 { label: 'Career', to: '/career' },
                 { label: 'About Us', to: '/about' },
                 { label: 'Contact Us', to: '/contact' },
-                { label: '2Pay', to: '/2pay' },
+                { label: 'To Pay', to: '/to-pay' },
               ].map((item) => (
                 <li key={item.to}>
                   <Link
