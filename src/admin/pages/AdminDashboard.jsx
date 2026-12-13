@@ -18,8 +18,17 @@ import {
   AlertCircle,
   Database,
   Cloud,
+  Users,
+  Hospital,
+  Contact,
+  Mail,
+  MessageCircle,
+  Camera,
+  BarChart3,
 } from 'lucide-react';
 import { supabase, checkSupabaseConnection } from '../../lib/supabase';
+import { listRecords } from '../../lib/diariesStorage';
+import adminDashboardBg from '../../assets/admin-dashboard-bg.jpg';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
@@ -32,6 +41,11 @@ export default function AdminDashboard() {
     jobsCount: 4,
     testimonialsCount: 3,
     mediaCount: 12,
+    jobSeekersCount: 0,
+    hospitalsCount: 0,
+    emailsSentCount: 0,
+    whatsappCampaignsCount: 0,
+    meetingMediaCount: 0,
   });
 
   const [recentInquiries, setRecentInquiries] = useState([]);
@@ -106,6 +120,22 @@ export default function AdminDashboard() {
           .from('media_assets')
           .select('*', { count: 'exact', head: true });
 
+        const [seekersList, hospitalsList, meetingGalleryList, campaignLogsList] =
+          await Promise.all([
+            listRecords('job_seekers_diary').catch(() => []),
+            listRecords('hospitals_diary').catch(() => []),
+            listRecords('client_meeting_gallery').catch(() => []),
+            listRecords('campaign_logs').catch(() => []),
+          ]);
+
+        const emailsSentCount = campaignLogsList.reduce(
+          (sum, l) => (l.channel === 'email' ? sum + (Number(l.success_count) || 0) : sum),
+          0
+        );
+        const whatsappCampaignsCount = campaignLogsList.filter(
+          (l) => l.channel === 'whatsapp'
+        ).length;
+
         setStats({
           inquiriesTotal: inqCount || 0,
           inquiriesNew: inqNewCount || 0,
@@ -116,6 +146,11 @@ export default function AdminDashboard() {
           jobsCount: jbCount || 4,
           testimonialsCount: testCount || 3,
           mediaCount: medCount || 12,
+          jobSeekersCount: seekersList.length,
+          hospitalsCount: hospitalsList.length,
+          emailsSentCount,
+          whatsappCampaignsCount,
+          meetingMediaCount: meetingGalleryList.length,
         });
       } catch (err) {
         console.warn('Dashboard data fetch notice:', err.message);
@@ -126,6 +161,68 @@ export default function AdminDashboard() {
 
     loadDashboardData();
   }, []);
+
+  const totalContacts = stats.jobSeekersCount + stats.hospitalsCount;
+  const totalGalleryMedia = stats.meetingMediaCount + stats.mediaCount;
+
+  const corporateKpiCards = [
+    {
+      title: 'Total Job Seekers',
+      value: stats.jobSeekersCount,
+      badge: 'Diary 1',
+      icon: Users,
+      color: 'text-[#0799A8]',
+      bg: 'bg-[#EAFBFD]',
+      link: '/admin/job-seekers',
+    },
+    {
+      title: 'Total Hospitals & Clinics',
+      value: stats.hospitalsCount,
+      badge: 'Diary 2',
+      icon: Hospital,
+      color: 'text-[#0B3566]',
+      bg: 'bg-blue-50',
+      link: '/admin/hospitals',
+    },
+    {
+      title: 'Total Contacts',
+      value: totalContacts,
+      badge: 'Combined',
+      icon: Contact,
+      color: 'text-teal-700',
+      bg: 'bg-teal-50',
+      link: '/admin/job-seekers',
+    },
+    {
+      title: 'Emails Sent',
+      value: stats.emailsSentCount,
+      badge: 'BCC Campaigns',
+      icon: Mail,
+      color: 'text-indigo-600',
+      bg: 'bg-indigo-50',
+      link: '/admin/job-seekers',
+    },
+    {
+      title: 'WhatsApp Campaigns',
+      value: stats.whatsappCampaignsCount,
+      badge: 'Official API',
+      icon: MessageCircle,
+      color: 'text-emerald-600',
+      bg: 'bg-emerald-50',
+      link: '/admin/hospitals',
+    },
+    {
+      title: 'Gallery Media Count',
+      value: totalGalleryMedia,
+      badge: `${stats.meetingMediaCount} Meeting`,
+      icon: Camera,
+      color: 'text-amber-600',
+      bg: 'bg-amber-50',
+      link: '/admin/meeting-gallery',
+    },
+  ];
+
+  const maxBar = Math.max(1, totalContacts, stats.emailsSentCount, stats.whatsappCampaignsCount, totalGalleryMedia);
 
   const statCards = [
     {
@@ -192,20 +289,92 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-6">
-      {/* Top Banner / Welcome */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0B3566] via-[#0799A8] to-[#007C91] p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
-        <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+      {/* Top Corporate Hero Banner with Generated Office Background & Subtle Readable Overlay */}
+      <div className="rounded-3xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden border border-[#0B3566]/20">
+        <img
+          src={adminDashboardBg}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#0B2545]/95 via-[#0B3566]/85 to-[#0799A8]/70 pointer-events-none"
+        />
         <div className="relative z-10 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white backdrop-blur-xs mb-3">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-white backdrop-blur-xs mb-3 border border-white/20">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>MAMI Career Consultant CMS Dashboard</span>
+            <span>MAMI Career Consultant Corporate Command Center</span>
           </span>
           <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-snug">
             Welcome, Dr. Ramyakrishna Mamidala & Management
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-cyan-100 leading-relaxed">
-            Manage your international healthcare licensing content, review prospective candidate CVs, update hospital recruitment requirements, and control all public website sections in real time.
+            Manage Job Seekers &amp; Hospital Directories, execute compliant bulk WhatsApp &amp; BCC Email campaigns, organize Client Meeting media, and update all public website sections in real time.
           </p>
+        </div>
+      </div>
+
+      {/* Corporate KPI Cards (6 Required Metrics) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        {corporateKpiCards.map((kpi) => {
+          const Icon = kpi.icon;
+          return (
+            <Link
+              key={kpi.title}
+              to={kpi.link}
+              className="bg-white/95 rounded-2xl border border-gray-200 p-4 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3"
+            >
+              <div className="flex items-center justify-between">
+                <div className={`w-10 h-10 rounded-xl ${kpi.bg} ${kpi.color} flex items-center justify-center`}>
+                  <Icon className="w-5 h-5" />
+                </div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-[#0B3566]">
+                  {kpi.badge}
+                </span>
+              </div>
+              <div>
+                <p className="text-2xl font-black text-[#0B3566]">{kpi.value}</p>
+                <p className="text-xs font-bold text-gray-500 mt-0.5">{kpi.title}</p>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+
+      {/* Visual Analytics Distribution Chart */}
+      <div className="bg-white rounded-3xl border border-gray-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <BarChart3 className="w-5 h-5 text-[#0799A8]" />
+            <h3 className="text-sm font-black text-[#0B3566]">
+              Directory, Campaign &amp; Media Distribution Overview
+            </h3>
+          </div>
+          <span className="text-[11px] font-semibold text-gray-400">Live Backend Metrics</span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          {[
+            { label: 'Job Seekers (Diary 1)', count: stats.jobSeekersCount, color: 'bg-[#0799A8]' },
+            { label: 'Hospitals & Clinics (Diary 2)', count: stats.hospitalsCount, color: 'bg-[#0B3566]' },
+            { label: 'Bulk Emails Delivered', count: stats.emailsSentCount, color: 'bg-indigo-600' },
+            { label: 'WhatsApp Campaigns', count: stats.whatsappCampaignsCount, color: 'bg-emerald-500' },
+            { label: 'Client Meeting Gallery Media', count: stats.meetingMediaCount, color: 'bg-amber-500' },
+          ].map((bar) => (
+            <div key={bar.label} className="space-y-1.5">
+              <div className="flex items-center justify-between font-bold text-[#0B3566]">
+                <span>{bar.label}</span>
+                <span>{bar.count}</span>
+              </div>
+              <div className="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                <div
+                  className={`h-full ${bar.color} rounded-full transition-all duration-500`}
+                  style={{ width: `${Math.min(100, Math.round((bar.count / maxBar) * 100))}%` }}
+                />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

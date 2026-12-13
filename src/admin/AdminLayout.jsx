@@ -19,6 +19,9 @@ import {
   X,
   ShieldCheck,
   ChevronRight,
+  Users,
+  Hospital,
+  Camera,
 } from 'lucide-react';
 import { useAdminAuth } from './AdminAuthContext';
 import logoImg from '../assets/logo.png';
@@ -46,6 +49,14 @@ export default function AdminLayout() {
         { name: 'Contact Inquiries', path: '/admin/inquiries', icon: MessageSquareText },
         { name: 'Career Applications', path: '/admin/applications', icon: BriefcaseBusiness },
         { name: 'Partner Requests', path: '/admin/collaborations', icon: Building2 },
+      ],
+    },
+    {
+      title: 'CONTACT DIARIES & MEDIA',
+      items: [
+        { name: 'Job Seekers Diary', path: '/admin/job-seekers', icon: Users },
+        { name: 'Hospitals & Clinics Diary', path: '/admin/hospitals', icon: Hospital },
+        { name: 'Client Meeting Gallery', path: '/admin/meeting-gallery', icon: Camera },
       ],
     },
     {

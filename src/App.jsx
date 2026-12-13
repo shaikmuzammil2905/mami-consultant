@@ -65,6 +65,9 @@ const JobsManager = lazy(() => import('./admin/pages/JobsManager'));
 const TestimonialsManager = lazy(() => import('./admin/pages/TestimonialsManager'));
 const HeaderNavManager = lazy(() => import('./admin/pages/HeaderNavManager'));
 const GalleryManager = lazy(() => import('./admin/pages/GalleryManager'));
+const JobSeekersDiary = lazy(() => import('./admin/pages/JobSeekersDiary'));
+const HospitalsDiary = lazy(() => import('./admin/pages/HospitalsDiary'));
+const ClientMeetingGallery = lazy(() => import('./admin/pages/ClientMeetingGallery'));
 const MediaLibrary = lazy(() => import('./admin/pages/MediaLibrary'));
 const SettingsManager = lazy(() => import('./admin/pages/SettingsManager'));
 const SeoManager = lazy(() => import('./admin/pages/SeoManager'));
@@ -150,6 +153,9 @@ function AppShell() {
               <Route path="jobs" element={<JobsManager />} />
               <Route path="testimonials" element={<TestimonialsManager />} />
               <Route path="gallery" element={<GalleryManager />} />
+              <Route path="job-seekers" element={<JobSeekersDiary />} />
+              <Route path="hospitals" element={<HospitalsDiary />} />
+              <Route path="meeting-gallery" element={<ClientMeetingGallery />} />
               <Route path="header" element={<HeaderNavManager />} />
               <Route path="media" element={<MediaLibrary />} />
               <Route path="settings" element={<SettingsManager />} />
