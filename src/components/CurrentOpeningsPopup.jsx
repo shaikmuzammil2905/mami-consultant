@@ -79,11 +79,8 @@ export default function CurrentOpeningsPopup({ isOpen, onClose }) {
 
     const nextErrors = {};
     if (!form.fullName.trim()) nextErrors.fullName = 'Full Name is required.';
-    if (!form.mobile.trim() || form.mobile.replace(/\D/g, '').length < 8) {
-      nextErrors.mobile = 'Valid Mobile Number is required.';
-    }
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      nextErrors.email = 'Valid Email Address is required.';
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      nextErrors.email = 'Please enter a valid Email Address.';
     }
     if (!resumeFile || resumeStatus !== 'uploaded' || !resumeUrl) {
       nextErrors.resume = 'Please upload your Resume (PDF, DOC, or DOCX).';
@@ -106,8 +103,8 @@ export default function CurrentOpeningsPopup({ isOpen, onClose }) {
           job_id: null,
           applied_job: `Current Openings for Nurses (${form.licenseCategory}) - ₹1,00,000/month`,
           full_name: form.fullName.trim(),
-          mobile: form.mobile.trim(),
-          email: form.email.trim(),
+          mobile: form.mobile.trim() || 'Not provided',
+          email: form.email.trim() || 'Not provided',
           city: 'Not specified',
           profession: 'Nurse',
           job_type: 'Full Time',
@@ -238,23 +235,27 @@ export default function CurrentOpeningsPopup({ isOpen, onClose }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#0B3566] mb-1">Mobile / WhatsApp *</label>
+                <label className="block text-xs font-bold text-[#0B3566] mb-1">
+                  Mobile / WhatsApp (Optional)
+                </label>
                 <input
                   type="tel"
                   value={form.mobile}
                   onChange={(e) => setForm((p) => ({ ...p, mobile: e.target.value }))}
-                  placeholder="+91 9876543210"
+                  placeholder="Optional"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFEFF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
                 />
                 {errors.mobile && <p className="text-[11px] text-red-600 mt-0.5">{errors.mobile}</p>}
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#0B3566] mb-1">Email Address *</label>
+                <label className="block text-xs font-bold text-[#0B3566] mb-1">
+                  Email Address (Optional)
+                </label>
                 <input
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                  placeholder="you@example.com"
+                  placeholder="Optional"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFEFF3] text-sm focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
                 />
                 {errors.email && <p className="text-[11px] text-red-600 mt-0.5">{errors.email}</p>}
@@ -277,6 +278,9 @@ export default function CurrentOpeningsPopup({ isOpen, onClose }) {
               <label className="block text-xs font-bold text-[#0B3566] mb-1">
                 Upload Your Resume (PDF / DOC / DOCX) *
               </label>
+              <p className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mb-1.5">
+                Note: Please upload your resume without your personal email ID or phone number inside the document.
+              </p>
               <input
                 ref={fileInputRef}
                 type="file"

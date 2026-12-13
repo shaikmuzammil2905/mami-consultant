@@ -121,9 +121,11 @@ export default async function handler(req, res) {
       }
     }
 
-    // 2. Optional Admin Email Notification via Resend
-    const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || process.env.MAMI_ADMIN_EMAIL;
-    if (process.env.RESEND_API_KEY && adminEmail) {
+    // 2. HR & Admin Email Notification via Resend (always includes mamicareerhrconsultant@gmail.com)
+    const hrEmail = 'mamicareerhrconsultant@gmail.com';
+    const envEmail = process.env.ADMIN_NOTIFICATION_EMAIL || process.env.MAMI_ADMIN_EMAIL;
+    const recipients = Array.from(new Set([hrEmail, envEmail].filter(Boolean)));
+    if (process.env.RESEND_API_KEY) {
       await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -132,9 +134,9 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           from: process.env.RESEND_FROM_EMAIL || 'MAMI Careers <onboarding@resend.dev>',
-          to: [adminEmail],
-          subject: `New Career Application: ${record.applied_job} (${applicationRef})`,
-          text: `Application Ref: ${applicationRef}\nName: ${record.full_name}\nProfession: ${record.profession}\nApplied For: ${record.applied_job}\nExperience: ${record.experience}\nPreferred Location: ${record.preferred_location}\nEmail: ${record.email}\nMobile: ${record.mobile}\nResume: ${record.resume_storage_path || record.resume_filename || 'Not attached'}`,
+          to: recipients,
+          subject: `New Career Resume: ${record.applied_job} (${applicationRef})`,
+          text: `Application Ref: ${applicationRef}\nName: ${record.full_name}\nProfession: ${record.profession}\nApplied For: ${record.applied_job}\nExperience: ${record.experience}\nPreferred Location: ${record.preferred_location}\nResume: ${record.resume_storage_path || record.resume_filename || 'Not attached'}`,
         }),
       }).catch(() => {});
     }
