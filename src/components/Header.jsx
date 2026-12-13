@@ -20,6 +20,7 @@ import {
   ChartNoAxesCombined,
   Handshake,
   BookOpenCheck,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { siteConfig, getWhatsAppUrl } from '../data/siteConfig';
@@ -195,6 +196,11 @@ export default function Header() {
             <NavLink to="/about" className={navLinkClass}>
               <Building2 className="w-3.5 h-3.5 shrink-0" />
               <span>About Us</span>
+            </NavLink>
+
+            <NavLink to="/gallery" className={navLinkClass}>
+              <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+              <span>Gallery</span>
             </NavLink>
 
             <NavLink to="/contact" className={navLinkClass}>
@@ -454,6 +460,19 @@ export default function Header() {
                   >
                     <Building2 className="w-4 h-4 shrink-0" />
                     <span>About Us</span>
+                  </NavLink>
+
+                  <NavLink
+                    to="/gallery"
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center gap-2.5 px-4 py-3 rounded-xl font-semibold text-[15px] ${
+                        isActive ? 'bg-[#0799A8] text-white' : 'text-[#0B3566] hover:bg-[#EAFBFD]'
+                      }`
+                    }
+                  >
+                    <ImageIcon className="w-4 h-4 shrink-0" />
+                    <span>Gallery</span>
                   </NavLink>
 
                   <NavLink

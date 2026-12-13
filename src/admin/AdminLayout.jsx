@@ -57,6 +57,7 @@ export default function AdminLayout() {
         { name: 'Services Manager', path: '/admin/services', icon: Stethoscope },
         { name: 'Job Openings', path: '/admin/jobs', icon: FileText },
         { name: 'Testimonials', path: '/admin/testimonials', icon: Quote },
+        { name: 'Gallery', path: '/admin/gallery', icon: ImageIcon },
       ],
     },
     {

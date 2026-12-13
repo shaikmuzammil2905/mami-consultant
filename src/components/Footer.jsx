@@ -69,6 +69,7 @@ export default function Footer() {
                 { label: 'Our Services', to: '/services' },
                 { label: 'Career', to: '/career' },
                 { label: 'About Us', to: '/about' },
+                { label: 'Gallery', to: '/gallery' },
                 { label: 'Contact Us', to: '/contact' },
                 { label: 'To Pay', to: '/to-pay' },
               ].map((item) => (

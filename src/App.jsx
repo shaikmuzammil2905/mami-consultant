@@ -50,6 +50,7 @@ const BusinessCollaboration = lazy(() => import('./pages/BusinessCollaboration')
 const HospitalSetup = lazy(() => import('./pages/HospitalSetup'));
 const ClinicSetup = lazy(() => import('./pages/ClinicSetup'));
 const BusinessGrowth = lazy(() => import('./pages/BusinessGrowth'));
+const Gallery = lazy(() => import('./pages/Gallery'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Admin CMS Manager Pages
@@ -63,6 +64,7 @@ const AboutManager = lazy(() => import('./admin/pages/AboutManager'));
 const JobsManager = lazy(() => import('./admin/pages/JobsManager'));
 const TestimonialsManager = lazy(() => import('./admin/pages/TestimonialsManager'));
 const HeaderNavManager = lazy(() => import('./admin/pages/HeaderNavManager'));
+const GalleryManager = lazy(() => import('./admin/pages/GalleryManager'));
 const MediaLibrary = lazy(() => import('./admin/pages/MediaLibrary'));
 const SettingsManager = lazy(() => import('./admin/pages/SettingsManager'));
 const SeoManager = lazy(() => import('./admin/pages/SeoManager'));
@@ -147,6 +149,7 @@ function AppShell() {
               <Route path="about" element={<AboutManager />} />
               <Route path="jobs" element={<JobsManager />} />
               <Route path="testimonials" element={<TestimonialsManager />} />
+              <Route path="gallery" element={<GalleryManager />} />
               <Route path="header" element={<HeaderNavManager />} />
               <Route path="media" element={<MediaLibrary />} />
               <Route path="settings" element={<SettingsManager />} />
@@ -175,6 +178,7 @@ function AppShell() {
               <Routes location={location} key={location.pathname}>
                 <Route path="/" element={<PageTransitionWrapper><Home /></PageTransitionWrapper>} />
                 <Route path="/about" element={<PageTransitionWrapper><About /></PageTransitionWrapper>} />
+                <Route path="/gallery" element={<PageTransitionWrapper><Gallery /></PageTransitionWrapper>} />
                 <Route path="/why-choose-us" element={<PageTransitionWrapper><WhyChooseUs /></PageTransitionWrapper>} />
                 <Route path="/services" element={<PageTransitionWrapper><Services /></PageTransitionWrapper>} />
                 <Route path="/services/healthcare-licensing" element={<PageTransitionWrapper><Licensing /></PageTransitionWrapper>} />
