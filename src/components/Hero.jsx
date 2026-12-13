@@ -1,94 +1,7 @@
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  FileText,
-  MessageCircle,
-  Plane,
-  ShieldCheck,
-} from 'lucide-react';
-import { siteConfig, getWhatsAppIndiaUrl } from '../data/siteConfig';
+import { ArrowRight } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
 import { useSiteContent } from '../context/ContentContext';
-
-function CurrentOpeningsCard() {
-  return (
-    <div className="w-full lg:w-[430px] xl:w-[470px] shrink-0 rounded-3xl bg-white/95 backdrop-blur-md border-2 border-[#BFEBF0] shadow-[0_24px_60px_-15px_rgba(11,53,102,0.28)] p-5 sm:p-7 space-y-4">
-      <div className="space-y-1.5">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAFBFD] border border-[#BFEBF0] text-[#007C91] text-[11px] font-extrabold uppercase tracking-wider">
-          <Plane className="w-3.5 h-3.5" />
-          <span>MAMI CONSULTANT BRINGS YOU</span>
-        </span>
-        <p className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#0799A8] pt-0.5">
-          DIRECT EMPLOYMENT VISA
-        </p>
-        <h2 className="text-xl sm:text-2xl font-black text-[#0B3566] leading-tight">
-          CURRENT OPENINGS FOR NURSES
-        </h2>
-      </div>
-
-      {/* Eligibility Categories */}
-      <div className="space-y-2">
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#4A607A]">
-          Eligibility Categories
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#F0FCFD] border border-[#8AD7E0]">
-            <ShieldCheck className="w-4 h-4 text-[#0799A8] shrink-0" />
-            <span className="text-xs sm:text-sm font-extrabold text-[#0B3566]">
-              With DHA License
-            </span>
-          </div>
-          <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#CFEFF3]">
-            <CheckCircle2 className="w-4 h-4 text-[#0799A8] shrink-0" />
-            <span className="text-xs sm:text-sm font-extrabold text-[#0B3566]">
-              Without DHA License
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Primary Salary Highlight (Same for both categories, INR prominent, AED smaller underneath) */}
-      <div className="rounded-2xl bg-gradient-to-br from-[#0B3566] to-[#007C91] text-white p-4 sm:p-5 text-center shadow-md space-y-1">
-        <p className="text-[11px] font-bold uppercase tracking-widest text-[#8AD7E0]">
-          Monthly Salary (Both Categories)
-        </p>
-        <p className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-          ₹1,00,000 PER MONTH
-        </p>
-        <p className="text-xs sm:text-sm font-semibold text-white/85">
-          Equivalent to approx. AED 4,000 / month
-        </p>
-      </div>
-
-      {/* Processing Time */}
-      <div className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[#0B3566] text-xs sm:text-sm font-extrabold">
-        <Clock className="w-4 h-4 text-amber-600 shrink-0" />
-        <span>Expected Process: 1 Month</span>
-      </div>
-
-      {/* Actions */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-        <Link
-          to="/registration"
-          className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-mami-gradient text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all"
-        >
-          <FileText className="w-4 h-4 shrink-0" />
-          <span>Register Now</span>
-        </Link>
-        <a
-          href={getWhatsAppIndiaUrl('Hello MAMI Consultant, I am interested in the Nurse Direct Employment Visa opening (₹1,00,000/month).')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1EB958] text-white font-bold text-xs sm:text-sm shadow-md transition-all"
-        >
-          <MessageCircle className="w-4 h-4 shrink-0" />
-          <span>WhatsApp Us</span>
-        </a>
-      </div>
-    </div>
-  );
-}
 
 export default function Hero() {
   const { sections } = useSiteContent();
@@ -111,8 +24,8 @@ export default function Hero() {
       aria-label="Hero"
       className="relative w-full overflow-hidden bg-gradient-to-b from-[#DFF6FA] via-[#EAFBFD] to-[#FFFFFF]"
     >
-      {/* ==================== DESKTOP VIEW HERO (Existing Background + Permanent Right-Side Current Openings) ==================== */}
-      <div className="hidden md:flex relative min-h-[580px] lg:min-h-[640px] items-center">
+      {/* ==================== DESKTOP VIEW HERO (Existing Background) ==================== */}
+      <div className="hidden md:flex relative min-h-[540px] lg:min-h-[600px] items-center">
         <div
           aria-hidden="true"
           className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden"
@@ -120,14 +33,14 @@ export default function Hero() {
           <img
             src={heroDb?.image_url || siteConfig.heroImages.desktopPrimary}
             alt="MAMI Career Consultant international healthcare team"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-right-bottom"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#E6F8FB]/88 via-[#E6F8FB]/55 to-[#E6F8FB]/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#E6F8FB]/88 via-[#E6F8FB]/45 to-transparent" />
         </div>
 
-        <div className="relative z-10 max-w-[1320px] mx-auto w-full px-6 py-12 lg:py-16 flex items-center justify-between gap-8">
+        <div className="relative z-10 max-w-[1320px] mx-auto w-full px-6 py-14 lg:py-20">
           {/* Left Branding & Intro */}
-          <div className="max-w-[540px] lg:max-w-[580px]">
+          <div className="max-w-[560px] lg:max-w-[600px]">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#BFEBF0] text-[#007C91] text-xs font-semibold tracking-wide mb-4 shadow-xs">
               <span className="w-2 h-2 rounded-full bg-[#0799A8]" />
               {badge}
@@ -164,14 +77,11 @@ export default function Hero() {
               </Link>
             </div>
           </div>
-
-          {/* Right Permanent Current Openings (No carousel, no poster, always visible) */}
-          <CurrentOpeningsCard />
         </div>
       </div>
 
-      {/* ==================== MOBILE VIEW HERO (Clean Stacked Layout Over Existing Background) ==================== */}
-      <div className="block md:hidden relative py-6 px-4 space-y-5 bg-gradient-to-b from-[#D5F3FE] via-[#E6F8FB] to-[#FFFFFF]">
+      {/* ==================== MOBILE VIEW HERO ==================== */}
+      <div className="block md:hidden relative pt-6 pb-8 px-4 space-y-4 bg-gradient-to-b from-[#D5F3FE] via-[#E6F8FB] to-[#FFFFFF]">
         <div className="space-y-2.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#BFEBF0] text-[#007C91] text-[11px] font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0799A8]" />
@@ -184,13 +94,29 @@ export default function Hero() {
             {headingEnd}
           </h1>
 
+          <p className="text-[13px] font-bold text-[#0B3566]">{tagline}</p>
+
           <p className="text-[13.5px] text-[#173B63]/90 leading-snug">
             {description}
           </p>
-        </div>
 
-        {/* Permanent Current Openings Card on Mobile */}
-        <CurrentOpeningsCard />
+          <div className="pt-2 flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/registration"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#0799A8] to-[#007C91] text-white font-semibold text-xs shadow-md"
+            >
+              <span>Simple Registration</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+
+            <Link
+              to="/services"
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-white border border-[#8AD7E0] text-[#0B3566] font-semibold text-xs shadow-xs"
+            >
+              Explore Our Services
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* Curved Wave Transition */}

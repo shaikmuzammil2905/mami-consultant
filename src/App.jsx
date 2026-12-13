@@ -14,6 +14,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
 import PopupModal from './components/PopupModal';
+import CurrentOpeningsPopup from './components/CurrentOpeningsPopup';
 import PageLoadingFallback from './components/PageLoadingFallback';
 import ErrorBoundary from './components/ErrorBoundary';
 import SplashScreen from './components/SplashScreen';
@@ -111,6 +112,16 @@ function AppShell() {
       return false;
     }
   });
+
+  const [showOpeningsPopup, setShowOpeningsPopup] = useState(false);
+
+  useEffect(() => {
+    if (isAdminRoute || showSplash) return undefined;
+    const timer = setTimeout(() => {
+      setShowOpeningsPopup(true);
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [isAdminRoute, showSplash]);
 
   // Admin Route Layout (Separate dedicated admin console without public header/footer)
   if (isAdminRoute) {
@@ -213,6 +224,11 @@ function AppShell() {
         type={modalState.type}
         payload={modalState.payload}
         onClose={closeModal}
+      />
+
+      <CurrentOpeningsPopup
+        isOpen={showOpeningsPopup}
+        onClose={() => setShowOpeningsPopup(false)}
       />
     </div>
   );
