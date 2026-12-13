@@ -3,12 +3,24 @@ import { Image as ImageIcon, X, ZoomIn } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import PageSEO from '../components/PageSEO';
 import { supabase } from '../lib/supabase';
+import { useSiteContent } from '../context/ContentContext';
 import { defaultGalleryImages, GALLERY_CATEGORIES } from '../data/gallery';
 
 export default function Gallery() {
+  const { sections } = useSiteContent();
   const [uploadedImages, setUploadedImages] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [lightboxImage, setLightboxImage] = useState(null);
+
+  const galleryConfig = sections?.gallery_config?.extra_data || {};
+  const hiddenIds = useMemo(
+    () => (Array.isArray(galleryConfig.hiddenIds) ? galleryConfig.hiddenIds : []),
+    [galleryConfig.hiddenIds]
+  );
+  const overrides = useMemo(
+    () => (galleryConfig.overrides && typeof galleryConfig.overrides === 'object' ? galleryConfig.overrides : {}),
+    [galleryConfig.overrides]
+  );
 
   const fetchUploadedImages = async () => {
     try {
@@ -56,10 +68,22 @@ export default function Gallery() {
     };
   }, []);
 
-  const allImages = useMemo(
-    () => [...uploadedImages, ...defaultGalleryImages],
-    [uploadedImages]
-  );
+  const allImages = useMemo(() => {
+    const visibleBuiltIn = defaultGalleryImages
+      .filter((img) => !hiddenIds.includes(img.id))
+      .map((img) => {
+        const override = overrides[img.id];
+        return override
+          ? {
+              ...img,
+              title: override.title || img.title,
+              category: override.category || img.category,
+              src: override.src || img.src,
+            }
+          : img;
+      });
+    return [...uploadedImages, ...visibleBuiltIn];
+  }, [uploadedImages, hiddenIds, overrides]);
 
   const filteredImages = useMemo(() => {
     if (selectedCategory === 'All') return allImages;
