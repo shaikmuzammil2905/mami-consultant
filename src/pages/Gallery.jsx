@@ -7,7 +7,7 @@ import { useSiteContent } from '../context/ContentContext';
 import { defaultGalleryImages, GALLERY_CATEGORIES } from '../data/gallery';
 
 export default function Gallery() {
-  const { sections } = useSiteContent();
+  const { sections, refreshContent } = useSiteContent();
   const [uploadedImages, setUploadedImages] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [lightboxImage, setLightboxImage] = useState(null);
@@ -59,6 +59,13 @@ export default function Gallery() {
         { event: '*', schema: 'public', table: 'media_assets' },
         () => {
           fetchUploadedImages();
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'website_sections' },
+        () => {
+          refreshContent?.();
         }
       )
       .subscribe();

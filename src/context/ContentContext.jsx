@@ -374,20 +374,25 @@ export function ContentProvider({ children }) {
     const updatedLocals = { ...currentLocals, [sectionId]: sectionData };
     setLocalData(STORAGE_KEYS.SECTIONS, updatedLocals);
 
-    window.dispatchEvent(new Event('mami_content_updated'));
-    await loadContent();
-
     try {
-      const payload = { section_id: sectionId, ...sectionData };
+      const payload = {
+        section_id: sectionId,
+        ...sectionData,
+        updated_at: new Date().toISOString(),
+      };
       const { error } = await supabase
         .from('website_sections')
         .upsert([payload], { onConflict: 'section_id' });
+      window.dispatchEvent(new Event('mami_content_updated'));
+      await loadContent();
       if (error) {
         console.warn('Supabase sections RLS notice:', error.message);
         return { success: true, warning: error.message };
       }
       return { success: true };
     } catch (e) {
+      window.dispatchEvent(new Event('mami_content_updated'));
+      await loadContent();
       return { success: true, warning: e.message };
     }
   };

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, Save, Phone, Mail, MapPin, Share2, Cloud, CheckCircle } from 'lucide-react';
+import { Settings, Save, Phone, Mail, MapPin, Share2, Cloud, CheckCircle, KeyRound } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { getCloudinaryConfig, saveCloudinaryCloudName } from '../../lib/cloudinary';
 import { useSiteContent } from '../../context/ContentContext';
@@ -27,6 +27,8 @@ export default function SettingsManager() {
   });
 
   const [cloudinaryName, setCloudinaryName] = useState('');
+  const [waApiToken, setWaApiToken] = useState('');
+  const [waPhoneNumberId, setWaPhoneNumberId] = useState('');
   const [loading, setLoading] = useState(false);
   const [saveStatus, setSaveStatus] = useState('');
 
@@ -54,6 +56,17 @@ export default function SettingsManager() {
             footer_text: data.footer_text || '',
             social_links: data.social_links || settings.social_links,
           });
+        }
+
+        const { data: waCfg } = await supabase
+          .from('website_sections')
+          .select('extra_data')
+          .eq('section_id', 'whatsapp_api_config')
+          .maybeSingle();
+
+        if (waCfg?.extra_data) {
+          setWaApiToken(waCfg.extra_data.whatsapp_api_token || '');
+          setWaPhoneNumberId(waCfg.extra_data.whatsapp_phone_number_id || '');
         }
       } catch (err) {
         console.warn('Settings load note:', err);
@@ -89,6 +102,24 @@ export default function SettingsManager() {
         .upsert([payload], { onConflict: 'id' });
 
       if (error) throw error;
+
+      if (waApiToken.trim() || waPhoneNumberId.trim()) {
+        await supabase.from('website_sections').upsert(
+          [
+            {
+              section_id: 'whatsapp_api_config',
+              title: 'WhatsApp Business API Config',
+              is_visible: true,
+              extra_data: {
+                whatsapp_api_token: waApiToken.trim(),
+                whatsapp_phone_number_id: waPhoneNumberId.trim(),
+              },
+              updated_at: new Date().toISOString(),
+            },
+          ],
+          { onConflict: 'section_id' }
+        );
+      }
 
       await refreshContent();
       setSaveStatus('Site settings & contact configurations saved successfully!');
@@ -273,6 +304,42 @@ export default function SettingsManager() {
                     social_links: { ...settings.social_links, youtube: e.target.value },
                   })
                 }
+                className="w-full text-xs p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* WhatsApp Business Cloud API Token Configuration */}
+        <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-xs space-y-4">
+          <div className="flex items-center gap-2 border-b pb-3">
+            <KeyRound className="w-4 h-4 text-[#0799A8]" />
+            <h3 className="text-sm font-black text-[#0B3566]">
+              WhatsApp Business Platform Token (Bulk Messaging)
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-[#0B3566] mb-1">
+                WhatsApp Cloud API Token (WHATSAPP_API_TOKEN)
+              </label>
+              <input
+                type="password"
+                value={waApiToken}
+                onChange={(e) => setWaApiToken(e.target.value)}
+                placeholder="Paste Meta WhatsApp Cloud API Token"
+                className="w-full text-xs p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-[#0B3566] mb-1">
+                WhatsApp Phone Number ID (WHATSAPP_PHONE_NUMBER_ID)
+              </label>
+              <input
+                type="text"
+                value={waPhoneNumberId}
+                onChange={(e) => setWaPhoneNumberId(e.target.value)}
+                placeholder="e.g., 109876543210123"
                 className="w-full text-xs p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white outline-none"
               />
             </div>

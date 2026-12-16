@@ -16,6 +16,8 @@ import {
   Send,
   History,
   RefreshCw,
+  KeyRound,
+  Save,
 } from 'lucide-react';
 import {
   listRecords,
@@ -23,6 +25,7 @@ import {
   updateRecord,
   deleteRecord,
 } from '../../lib/diariesStorage';
+import { supabase } from '../../lib/supabase';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PAGE_SIZE = 10;
@@ -70,6 +73,62 @@ export default function ContactDiaryManager({
   const [waTemplateName, setWaTemplateName] = useState('');
   const [sendingBulk, setSendingBulk] = useState(false);
   const [bulkResult, setBulkResult] = useState(null);
+  const [waConfigured, setWaConfigured] = useState(null);
+  const [showWaTokenForm, setShowWaTokenForm] = useState(false);
+  const [waTokenInput, setWaTokenInput] = useState('');
+  const [waPhoneIdInput, setWaPhoneIdInput] = useState('');
+  const [savingWaConfig, setSavingWaConfig] = useState(false);
+
+  const checkWaConfigStatus = async () => {
+    try {
+      const res = await fetch('/api/bulk-whatsapp');
+      const data = await res.json();
+      setWaConfigured(Boolean(data.configured));
+    } catch {
+      setWaConfigured(false);
+    }
+  };
+
+  const handleSaveWaConfig = async () => {
+    if (!waTokenInput.trim() || !waPhoneIdInput.trim()) {
+      setBulkResult({
+        ok: false,
+        message: 'Please enter both WhatsApp API Token and Phone Number ID.',
+      });
+      return;
+    }
+    setSavingWaConfig(true);
+    try {
+      const { error } = await supabase.from('website_sections').upsert(
+        [
+          {
+            section_id: 'whatsapp_api_config',
+            title: 'WhatsApp Business API Config',
+            is_visible: true,
+            extra_data: {
+              whatsapp_api_token: waTokenInput.trim(),
+              whatsapp_phone_number_id: waPhoneIdInput.trim(),
+            },
+            updated_at: new Date().toISOString(),
+          },
+        ],
+        { onConflict: 'section_id' }
+      );
+      if (error) throw new Error(error.message);
+      setWaConfigured(true);
+      setShowWaTokenForm(false);
+      setBulkResult({
+        ok: true,
+        sentCount: 0,
+        totalRecipients: 0,
+        message: 'WhatsApp Token & Phone Number ID saved! You can now send bulk WhatsApp messages.',
+      });
+    } catch (err) {
+      setBulkResult({ ok: false, message: 'Failed to save WhatsApp token: ' + err.message });
+    } finally {
+      setSavingWaConfig(false);
+    }
+  };
 
   const loadData = async () => {
     setLoading(true);
@@ -237,6 +296,10 @@ export default function ContactDiaryManager({
     setEmailSubject('');
     setMessageBody('');
     setWaTemplateName('');
+    setShowWaTokenForm(false);
+    if (mode === 'whatsapp') {
+      checkWaConfigStatus();
+    }
   };
 
   const targetRecipients = useMemo(() => {
@@ -826,17 +889,87 @@ export default function ContactDiaryManager({
                 />
               </div>
             ) : (
-              <div>
-                <label className="block text-xs font-bold text-[#0B3566] mb-1">
-                  Approved WhatsApp Template Name (Optional for Business-initiated campaigns)
-                </label>
-                <input
-                  type="text"
-                  value={waTemplateName}
-                  onChange={(e) => setWaTemplateName(e.target.value)}
-                  placeholder="e.g., mami_job_alert"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
-                />
+              <div className="space-y-3">
+                {/* WhatsApp Token Status & Configure Option */}
+                <div className="p-3 rounded-2xl bg-[#F4FCFD] border border-[#CFEFF3] space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs">
+                      <KeyRound className="w-4 h-4 text-[#0799A8] shrink-0" />
+                      <span className="font-bold text-[#0B3566]">
+                        WhatsApp API Token:{' '}
+                        {waConfigured === null ? (
+                          <span className="text-gray-400">Checking...</span>
+                        ) : waConfigured ? (
+                          <span className="text-emerald-600">Connected</span>
+                        ) : (
+                          <span className="text-amber-600">Not Configured</span>
+                        )}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowWaTokenForm((v) => !v)}
+                      className="px-2.5 py-1 rounded-lg bg-white border border-[#8AD7E0] text-[#0B3566] text-[11px] font-bold hover:bg-[#EAFBFD] cursor-pointer"
+                    >
+                      {showWaTokenForm
+                        ? 'Hide Token Form'
+                        : waConfigured
+                          ? 'Update Token'
+                          : 'Configure WhatsApp Token'}
+                    </button>
+                  </div>
+
+                  {showWaTokenForm && (
+                    <div className="space-y-2.5 pt-2 border-t border-[#CFEFF3]">
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B3566] mb-1">
+                          WhatsApp Cloud API Token (WHATSAPP_API_TOKEN) *
+                        </label>
+                        <input
+                          type="password"
+                          value={waTokenInput}
+                          onChange={(e) => setWaTokenInput(e.target.value)}
+                          placeholder="EAAG..."
+                          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-[#0B3566] mb-1">
+                          WhatsApp Phone Number ID (WHATSAPP_PHONE_NUMBER_ID) *
+                        </label>
+                        <input
+                          type="text"
+                          value={waPhoneIdInput}
+                          onChange={(e) => setWaPhoneIdInput(e.target.value)}
+                          placeholder="e.g., 109876543210123"
+                          className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleSaveWaConfig}
+                        disabled={savingWaConfig}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0B3566] text-white text-xs font-bold hover:bg-[#07264B] disabled:opacity-50 cursor-pointer"
+                      >
+                        <Save className="w-3.5 h-3.5" />
+                        <span>{savingWaConfig ? 'Saving...' : 'Save & Connect Token'}</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#0B3566] mb-1">
+                    Approved WhatsApp Template Name (Optional for Business-initiated campaigns)
+                  </label>
+                  <input
+                    type="text"
+                    value={waTemplateName}
+                    onChange={(e) => setWaTemplateName(e.target.value)}
+                    placeholder="e.g., mami_job_alert"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
+                  />
+                </div>
               </div>
             )}
 
@@ -863,7 +996,9 @@ export default function ContactDiaryManager({
               >
                 <p className="font-bold">
                   {bulkResult.ok
-                    ? `Success: Delivered to ${bulkResult.sentCount} of ${bulkResult.totalRecipients} recipient(s).`
+                    ? bulkResult.totalRecipients > 0
+                      ? `Success: Delivered to ${bulkResult.sentCount} of ${bulkResult.totalRecipients} recipient(s).`
+                      : bulkResult.message || 'Saved successfully!'
                     : bulkResult.message ||
                       `Completed with ${bulkResult.sentCount || 0} sent and ${bulkResult.failedCount || 0} failed.`}
                 </p>

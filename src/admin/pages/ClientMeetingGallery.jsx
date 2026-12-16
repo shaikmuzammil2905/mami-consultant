@@ -11,10 +11,13 @@ import {
   Play,
   ZoomIn,
   CalendarDays,
+  Pencil,
+  Save,
 } from 'lucide-react';
 import {
   listRecords,
   insertRecord,
+  updateRecord,
   deleteRecord,
 } from '../../lib/diariesStorage';
 
@@ -75,6 +78,76 @@ export default function ClientMeetingGallery() {
   const [category, setCategory] = useState('Client Meeting Photos');
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploading, setUploading] = useState(false);
+
+  // Edit Modal State
+  const [editingItem, setEditingItem] = useState(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editCategory, setEditCategory] = useState('Client Meeting Photos');
+  const [editMeetingName, setEditMeetingName] = useState('');
+  const [editDescription, setEditDescription] = useState('');
+  const [editFile, setEditFile] = useState(null);
+  const [savingEdit, setSavingEdit] = useState(false);
+
+  const openEditModal = (item) => {
+    setEditingItem(item);
+    setEditTitle(item.title || '');
+    setEditCategory(item.category || 'Client Meeting Photos');
+    setEditMeetingName(item.meeting_name || '');
+    setEditDescription(item.description || '');
+    setEditFile(null);
+  };
+
+  const handleSaveEdit = async (e) => {
+    e.preventDefault();
+    if (!editingItem) return;
+    setSavingEdit(true);
+    try {
+      let nextUrl = editingItem.url;
+      let nextMediaType = editingItem.media_type;
+      let nextPublicId = editingItem.public_id || '';
+      let nextFormat = editingItem.format || '';
+      let nextBytes = editingItem.size_bytes || 0;
+
+      if (editFile) {
+        const isVideo =
+          editFile.type.startsWith('video/') ||
+          /\.(mp4|mov|webm|avi|mkv)$/i.test(editFile.name);
+        nextMediaType = isVideo ? 'video' : 'image';
+        nextFormat = editFile.name.split('.').pop()?.toLowerCase() || '';
+        nextBytes = editFile.size;
+        try {
+          const res = await uploadMediaToCloudinary(editFile);
+          nextUrl = res.url;
+          nextPublicId = res.public_id;
+          nextFormat = res.format || nextFormat;
+          nextBytes = res.bytes || nextBytes;
+        } catch {
+          nextUrl = await readAsDataUrl(editFile);
+          nextPublicId = `local-${Date.now()}`;
+        }
+      }
+
+      await updateRecord('client_meeting_gallery', editingItem.id, {
+        title: editTitle.trim() || editingItem.title,
+        category: editCategory,
+        meeting_name: editMeetingName.trim(),
+        description: editDescription.trim(),
+        media_type: nextMediaType,
+        url: nextUrl,
+        public_id: nextPublicId,
+        format: nextFormat,
+        size_bytes: nextBytes,
+      });
+
+      setStatusMsg('Meeting media post updated successfully!');
+      setEditingItem(null);
+      await loadItems();
+    } catch (err) {
+      alert('Failed to update post: ' + err.message);
+    } finally {
+      setSavingEdit(false);
+    }
+  };
 
   const loadItems = async () => {
     setLoading(true);
@@ -322,7 +395,7 @@ export default function ClientMeetingGallery() {
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
+                  <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setPreviewItem(item)}
@@ -330,14 +403,24 @@ export default function ClientMeetingGallery() {
                     >
                       Preview
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(item.id)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white text-[11px] font-bold cursor-pointer"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                      <span>Delete</span>
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openEditModal(item)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EAFBFD] text-[#0B3566] hover:bg-[#0799A8] hover:text-white text-[11px] font-bold cursor-pointer"
+                      >
+                        <Pencil className="w-3 h-3" />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(item.id)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white text-[11px] font-bold cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -451,6 +534,121 @@ export default function ClientMeetingGallery() {
               >
                 {uploading ? 'Uploading...' : 'Upload & Save'}
               </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Edit Meeting Media Modal */}
+      {editingItem && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setEditingItem(null)}
+        >
+          <form
+            onSubmit={handleSaveEdit}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gray-200 space-y-4"
+          >
+            <div className="flex items-center justify-between border-b pb-3">
+              <h3 className="text-base font-black text-[#0B3566]">Edit Meeting Post</h3>
+              <button
+                type="button"
+                onClick={() => setEditingItem(null)}
+                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#0B3566] mb-1">Category *</label>
+              <select
+                value={editCategory}
+                onChange={(e) => setEditCategory(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
+              >
+                {MEETING_CATEGORIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#0B3566] mb-1">Title *</label>
+              <input
+                type="text"
+                required
+                value={editTitle}
+                onChange={(e) => setEditTitle(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#0B3566] mb-1">
+                Meeting / Client Name (Optional)
+              </label>
+              <input
+                type="text"
+                value={editMeetingName}
+                onChange={(e) => setEditMeetingName(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#0B3566] mb-1">
+                Description (Optional)
+              </label>
+              <textarea
+                rows={2}
+                value={editDescription}
+                onChange={(e) => setEditDescription(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0799A8]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#0B3566] mb-1">
+                Replace Photo / Video (Optional)
+              </label>
+              <input
+                type="file"
+                accept="image/*,video/*"
+                onChange={(e) => setEditFile(e.target.files?.[0] || null)}
+                className="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-[#EAFBFD] file:text-[#0B3566] file:font-bold cursor-pointer"
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-2 pt-2 border-t">
+              <button
+                type="button"
+                onClick={() => handleDelete(editingItem.id)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white text-xs font-bold cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Delete</span>
+              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setEditingItem(null)}
+                  className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingEdit}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#0799A8] hover:bg-[#007C91] rounded-xl shadow-xs disabled:opacity-50 cursor-pointer"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  <span>{savingEdit ? 'Saving...' : 'Save Changes'}</span>
+                </button>
+              </div>
             </div>
           </form>
         </div>

@@ -1,19 +1,74 @@
 // Serverless endpoint for Official WhatsApp Business Cloud API Bulk Messaging
-// Requires WHATSAPP_API_TOKEN and WHATSAPP_PHONE_NUMBER_ID on server environment.
+// Supports server env vars (WHATSAPP_API_TOKEN, WHATSAPP_PHONE_NUMBER_ID)
+// OR Admin-configured credentials saved in Supabase website_sections (whatsapp_api_config).
 // Never simulates delivery when unconfigured.
+
+const FALLBACK_SUPABASE_URL = 'https://abufyigzfbjsfsthscmk.supabase.co';
+const FALLBACK_SUPABASE_KEY =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFidWZ5aWd6ZmJqc2ZzdGhzY21rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0ODA1NTcsImV4cCI6MjExMDA1NjU1N30.4TwnBKvhaLlymXJdx_zwR0GzXeJqlIckPhuY7Emt08Y';
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+async function resolveWhatsAppCredentials() {
+  const envToken = String(process.env.WHATSAPP_API_TOKEN || '').trim();
+  const envPhoneId = String(process.env.WHATSAPP_PHONE_NUMBER_ID || '').trim();
+  if (envToken && envPhoneId) {
+    return { token: envToken, phoneNumberId: envPhoneId, source: 'env' };
+  }
+
+  try {
+    const supabaseUrl =
+      process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || FALLBACK_SUPABASE_URL;
+    const supabaseKey =
+      process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.SUPABASE_ANON_KEY ||
+      process.env.VITE_SUPABASE_ANON_KEY ||
+      FALLBACK_SUPABASE_KEY;
+
+    const res = await fetch(
+      `${supabaseUrl}/rest/v1/website_sections?section_id=eq.whatsapp_api_config&select=extra_data`,
+      {
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+        },
+      }
+    );
+
+    if (res.ok) {
+      const rows = await res.json();
+      const extra = rows?.[0]?.extra_data || {};
+      const dbToken = String(extra.whatsapp_api_token || '').trim();
+      const dbPhoneId = String(extra.whatsapp_phone_number_id || '').trim();
+      if (dbToken && dbPhoneId) {
+        return { token: dbToken, phoneNumberId: dbPhoneId, source: 'admin' };
+      }
+    }
+  } catch {
+    // Fallback gracefully
+  }
+
+  return { token: envToken, phoneNumberId: envPhoneId, source: 'none' };
+}
+
 export default async function handler(req, res) {
+  if (req.method === 'GET') {
+    const creds = await resolveWhatsAppCredentials();
+    return res.status(200).json({
+      ok: true,
+      configured: Boolean(creds.token && creds.phoneNumberId),
+      source: creds.source,
+    });
+  }
+
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ ok: false, message: 'Method not allowed' });
   }
 
-  const token = process.env.WHATSAPP_API_TOKEN || '';
-  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID || '';
+  const { token, phoneNumberId } = await resolveWhatsAppCredentials();
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
@@ -55,7 +110,7 @@ export default async function handler(req, res) {
         sentCount: 0,
         failedCount: consentedRecipients.length,
         message:
-          'WhatsApp Business Platform is not configured on the server (requires WHATSAPP_API_TOKEN and WHATSAPP_PHONE_NUMBER_ID).',
+          'WhatsApp Business Platform is not configured yet. Click "Configure WhatsApp Token" above to add your Token and Phone Number ID.',
       });
     }
 

@@ -7,8 +7,37 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, message: 'Method not allowed' });
   }
 
-  const token = process.env.WHATSAPP_API_TOKEN;
-  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
+  let token = process.env.WHATSAPP_API_TOKEN || '';
+  let phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID || '';
+
+  if (!token || !phoneNumberId) {
+    try {
+      const supabaseUrl =
+        process.env.SUPABASE_URL ||
+        process.env.VITE_SUPABASE_URL ||
+        'https://abufyigzfbjsfsthscmk.supabase.co';
+      const supabaseKey =
+        process.env.SUPABASE_SERVICE_ROLE_KEY ||
+        process.env.SUPABASE_ANON_KEY ||
+        process.env.VITE_SUPABASE_ANON_KEY ||
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFidWZ5aWd6ZmJqc2ZzdGhzY21rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0ODA1NTcsImV4cCI6MjExMDA1NjU1N30.4TwnBKvhaLlymXJdx_zwR0GzXeJqlIckPhuY7Emt08Y';
+
+      const cfgRes = await fetch(
+        `${supabaseUrl}/rest/v1/website_sections?section_id=eq.whatsapp_api_config&select=extra_data`,
+        {
+          headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
+        }
+      );
+      if (cfgRes.ok) {
+        const rows = await cfgRes.json();
+        const extra = rows?.[0]?.extra_data || {};
+        token = String(extra.whatsapp_api_token || token).trim();
+        phoneNumberId = String(extra.whatsapp_phone_number_id || phoneNumberId).trim();
+      }
+    } catch {
+      // Ignore fallback lookup errors
+    }
+  }
 
   if (!token || !phoneNumberId) {
     return res.status(200).json({
