@@ -986,6 +986,47 @@ export default function ContactDiaryManager({
               />
             </div>
 
+            {bulkMode === 'whatsapp' && targetRecipients.length > 0 && (
+              <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-extrabold text-emerald-900">
+                    Direct Send via WhatsApp App / Web (No API Token Needed)
+                  </p>
+                  <span className="text-[10px] font-bold text-emerald-700">
+                    {targetRecipients.length} contact(s)
+                  </span>
+                </div>
+                <div className="max-h-32 overflow-y-auto space-y-1.5 pr-1">
+                  {targetRecipients.map((r) => {
+                    const digits = String(r.whatsappNumber || '').replace(/\D/g, '');
+                    const waLink = `https://wa.me/${digits}?text=${encodeURIComponent(
+                      messageBody.trim() || 'Hello from MAMI Career Consultant'
+                    )}`;
+                    return (
+                      <div
+                        key={r.id || digits}
+                        className="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-xl border border-emerald-100 text-xs"
+                      >
+                        <div className="min-w-0">
+                          <p className="font-bold text-[#0B3566] truncate">{r.name}</p>
+                          <p className="text-[10px] text-gray-500">{r.whatsappNumber}</p>
+                        </div>
+                        <a
+                          href={waLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#25D366] hover:bg-[#1EB958] text-white text-[11px] font-bold shrink-0"
+                        >
+                          <MessageCircle className="w-3 h-3" />
+                          <span>Send on WhatsApp</span>
+                        </a>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {bulkResult && (
               <div
                 className={`p-3 rounded-xl border text-xs space-y-1 ${
